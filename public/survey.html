@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What’s your wine personality? · Cork To Table</title>
+<meta name="description" content="A three-minute guest survey from Cork To Table. A few taps, and you meet your wine personality at the end.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5C1A2E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cork To Table">
+<meta property="og:title" content="What’s your wine personality?">
+<meta property="og:description" content="Three minutes, a few taps and a wine personality at the end. Help shape Cork To Table’s next experiences.">
+<meta property="og:image" content="https://corktotable.co/images/og-default.jpg">
+<meta property="og:url" content="https://corktotable.co/survey">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" id="favicon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --burgundy:#5C1A2E; --cream:#F5ECD7; --paper:#FBF7EE; --blush:#F3E7DA; --gold:#B8973A;
+  --rose:#C27A8A; --rose-deep:#A04A5B; --charcoal:#2C2C2C; --mid:#7A5A64;
+  --line:rgba(92,26,46,.16); --line-strong:rgba(92,26,46,.34);
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--cream);color:var(--charcoal);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;margin:0}
+a{color:var(--burgundy)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.preview{background:var(--charcoal);color:var(--cream);font-size:10px;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:7px 12px}
+
+/* Header and progress */
+.top{position:sticky;top:0;z-index:10;background:rgba(245,236,215,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.top-in{max-width:680px;margin:0 auto;padding:12px 20px 10px;display:flex;align-items:center;gap:10px}
+.top-logo{width:30px;height:30px;display:block}
+.wordmark{font-family:var(--serif);font-size:19px;font-weight:500;color:var(--burgundy);letter-spacing:.02em;white-space:nowrap}
+.counter{margin-left:auto;font-size:9px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);white-space:nowrap}
+.track{height:2px;background:rgba(122,90,100,.18)}
+.fill{height:2px;width:0;background:var(--gold);transition:width .5s ease}
+
+/* Layout and type */
+.wrap{max-width:680px;margin:0 auto;padding:30px 20px 64px}
+.anim{animation:rise .35s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.anim{animation:none}.fill{transition:none}}
+.label{font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.title{font-family:var(--serif);font-weight:300;color:var(--burgundy);font-size:clamp(28px,7.4vw,38px);line-height:1.12;margin:0 0 10px;outline:none}
+.title.long{font-size:clamp(25px,6.6vw,33px)}
+.title.big{font-size:clamp(38px,10.5vw,54px);line-height:1.05}
+.note{font-size:13px;color:var(--mid);font-style:italic;margin:0 0 18px}
+.context{font-size:14px;line-height:1.6;border-left:2px solid var(--gold);padding:2px 0 2px 14px;margin:6px 0 22px}
+.sub{font-family:var(--serif);font-weight:400;color:var(--burgundy);font-size:23px;line-height:1.2;margin:34px 0 14px}
+.sub.has-note{margin-bottom:4px}
+.sub.has-note + .note{margin:0 0 14px}
+
+/* Option cards */
+.opts{display:grid;gap:10px;grid-template-columns:1fr}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:600px){.opts.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt{position:relative;display:flex;align-items:flex-start;gap:12px;width:100%;min-height:56px;padding:15px 16px;background:var(--paper);border:1px solid var(--line);text-align:left;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.opts.two .opt{padding:13px 12px;gap:10px}
+.mark{flex:0 0 18px;width:18px;height:18px;margin-top:1px;border:1px solid var(--mid);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;line-height:1}
+.opt.single .mark{border-radius:50%}
+.txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.t{font-size:14px;font-weight:500;line-height:1.35}
+.d{font-size:12px;line-height:1.4;color:var(--mid)}
+.tag{position:absolute;top:0;right:0;background:var(--gold);color:#fff;font-size:8.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;padding:3px 7px}
+.opt[aria-pressed="true"]{background:var(--burgundy);border-color:var(--burgundy);color:var(--cream)}
+.opt[aria-pressed="true"] .d{color:rgba(245,236,215,.8)}
+.opt[aria-pressed="true"] .mark{background:var(--cream);border-color:var(--cream);color:var(--burgundy)}
+.opt.single[aria-pressed="true"] .mark::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--burgundy)}
+
+/* Chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;max-width:100%;padding:10px 15px;background:var(--paper);border:1px solid var(--line);font-size:13px;font-weight:500;line-height:1.3;text-align:center;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.chip[aria-pressed="true"]{background:var(--burgundy);border-color:var(--burgundy);color:var(--cream)}
+@media (hover:hover){.opt:hover,.chip:hover{border-color:var(--burgundy)}}
+.opt:focus-visible,.chip:focus-visible,.btn:focus-visible,.md-btn:focus-visible,.back:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,.check:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Navigation */
+.err{color:var(--rose-deep);font-size:12.5px;font-weight:500;margin:16px 0 0;min-height:20px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
+.back{flex:0 0 auto;white-space:nowrap;background:none;border:0;padding:15px 4px;font-size:10.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);cursor:pointer}
+.back:hover{color:var(--burgundy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:15px 30px;background:var(--burgundy);color:var(--cream);border:1px solid var(--burgundy);font-size:11.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;text-align:center;cursor:pointer;transition:background-color .2s,color .2s,opacity .2s;touch-action:manipulation}
+@media (hover:hover){.btn:hover{background:transparent;color:var(--burgundy)}}
+.btn.dim{opacity:.42}
+.btn[disabled]{cursor:progress;opacity:.7}
+.btn.ghost{background:transparent;color:var(--burgundy)}
+@media (hover:hover){.btn.ghost:hover{background:var(--burgundy);color:var(--cream)}}
+
+/* Inputs */
+select,textarea,input[type=email]{display:block;width:100%;font-family:var(--sans);font-size:16px;color:var(--charcoal);background:var(--paper);border:1px solid var(--line-strong);border-radius:0;padding:13px 14px;-webkit-appearance:none;appearance:none}
+select{min-height:52px;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235C1A2E' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px}
+textarea{min-height:130px;resize:vertical;line-height:1.5}
+select:focus,textarea:focus,input:focus{border-color:var(--burgundy);outline:none}
+::placeholder{color:rgba(122,90,100,.6)}
+
+/* Most and least rounds */
+.md-head{display:grid;grid-template-columns:64px 1fr 64px;font-size:9px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);text-align:center;margin:0 0 8px}
+.md-row{display:grid;grid-template-columns:64px 1fr 64px;align-items:stretch;background:var(--paper);border:1px solid var(--line);margin:0 0 10px;transition:border-color .15s,background-color .15s}
+.md-t{display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:500;line-height:1.35;padding:12px 4px}
+.md-btn{display:flex;align-items:center;justify-content:center;min-height:64px;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.dot{width:28px;height:28px;border-radius:50%;border:1px solid var(--mid);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;transition:background-color .15s,border-color .15s}
+.md-btn.most[aria-pressed="true"] .dot{background:var(--burgundy);border-color:var(--burgundy)}
+.md-btn.least[aria-pressed="true"] .dot{background:var(--rose);border-color:var(--rose)}
+.md-row.is-most{border-color:var(--burgundy);background:var(--blush)}
+.md-row.is-least .md-t{color:var(--mid)}
+
+/* Guest list */
+.guest{margin-top:26px;padding:18px;border:1px solid var(--line);background:var(--paper)}
+.check{position:relative;display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:14px;font-weight:500}
+.check input{position:absolute;opacity:0;width:1px;height:1px}
+.box{flex:0 0 20px;width:20px;height:20px;border:1px solid var(--mid);display:flex;align-items:center;justify-content:center;margin-top:1px;font-size:12px;color:var(--cream)}
+.check input:checked + .box{background:var(--burgundy);border-color:var(--burgundy)}
+.check input:checked + .box::after{content:"✓"}
+.fine{font-size:11.5px;color:var(--mid);line-height:1.6;margin:8px 0 0}
+.guest .fine{margin-left:32px}
+.email-wrap{margin:14px 0 0 32px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* Intro and thank-you */
+.center{text-align:center}
+.intro-logo{width:88px;height:88px;display:block;margin:4px auto 22px}
+.intro-logo.small{width:64px;height:64px;margin-bottom:20px}
+.intro-copy{max-width:470px;margin:20px auto 30px;text-align:left;font-size:15px}
+.intro-copy p{margin:0 0 14px}
+.sign{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--burgundy);margin:6px 0 0}
+.gold-line{width:64px;height:1px;background:var(--gold);margin:0 auto 24px}
+.start-fine{max-width:420px;margin:18px auto 0}
+.kicker{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mid);margin:0 0 6px}
+.persona{max-width:480px;margin:8px auto 26px;font-size:15px}
+.match{max-width:480px;margin:0 auto 28px;padding:20px 18px;border:1px solid var(--line);background:var(--paper)}
+.match .label{margin-bottom:8px}
+.match-t{font-family:var(--serif);font-size:22px;line-height:1.3;color:var(--burgundy);margin:0}
+.thanks .sign{margin:30px auto 4px;max-width:420px}
+</style>
+</head>
+<body>
+<div class="preview" id="preview" hidden>Preview mode. Answers are not sent anywhere.</div>
+<header class="top" id="top" hidden>
+  <div class="top-in">
+    <img class="top-logo" id="toplogo" alt="">
+    <span class="wordmark">Cork To Table</span>
+    <span class="counter" id="counter"></span>
+  </div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+</header>
+<main class="wrap" id="app"></main>
+<noscript><p style="text-align:center;padding:40px 20px;font-family:Georgia,serif">This survey needs JavaScript. Please open the link in Chrome or Safari.</p></noscript>
+<script>
+(() => {
+'use strict';
+
+/* ================================================================
+   SETTINGS. These are the only lines you should ever need to edit.
+   ================================================================ */
+// The survey's own Formspree link (Formspree > C2T Experience Survey > Integration).
+// Never use the enquiry form links here. While this still says REPLACE,
+// the page runs in preview mode and sends nothing.
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mnpvpbqj';
+// Change this if any question changes after launch, so replies can be told apart.
+const SURVEY_VERSION = 'v1';
+const CONTACT_EMAIL = 'corktotable@gmail.com';
+/* ================================================================ */
+
+const LOGO = 'data:image/png;base64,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';
+const qs = new URLSearchParams(location.search);
+const clean = v => (v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 16);
+const WAVE = clean(qs.get('w')) || 'direct';
+const REF = clean(qs.get('ref')) || '-';
+const DRY = /REPLACE/.test(FORMSPREE_ENDPOINT) || qs.get('dry') === '1';
+const KEY = 'c2t_survey_' + SURVEY_VERSION;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const NS = 'Not shown';
+const BLANK = '-';
+
+/* ---------------- Answer options ---------------- */
+const STYLES = [
+  {v:'BOLDRED', t:'Bold reds', d:'Cabernet, Shiraz, Malbec'},
+  {v:'LIGHTRED', t:'Silky lighter reds', d:'Pinot Noir, Gamay'},
+  {v:'CRISPWHITE', t:'Crisp whites', d:'Sauvignon Blanc, Riesling'},
+  {v:'RICHWHITE', t:'Rich whites', d:'Oaked Chardonnay, Viognier'},
+  {v:'ROSE', t:'Rosé', d:'Pale, pink and easy to love'},
+  {v:'BUBBLES', t:'Bubbles', d:'Champagne, Prosecco, Cava'},
+  {v:'SWEET', t:'Sweet', d:'Moscato, Port, Sauternes'},
+  {v:'ORANGE', t:'Orange or natural', d:'Skin contact, low intervention'},
+  {v:'ANY', t:'Whatever’s open', d:'Good company is my favourite style'}
+];
+const CONFIDENCE = [
+  {v:'BEGINNER', t:'Curious beginner', d:'I know what I like, if not always why'},
+  {v:'REGULAR', t:'Happy regular', d:'A few favourites, always open to more'},
+  {v:'ENTHUSIAST', t:'Keen enthusiast', d:'I read labels, take notes, maybe a course or two'},
+  {v:'COLLECTOR', t:'Serious collector or wine pro', d:'A cellar, a certificate, or both'}
+];
+const HOME = [
+  {v:'DEL', t:'Delhi NCR', d:'Including Gurugram, Noida, Faridabad and Ghaziabad'},
+  {v:'INDIA', t:'Another city in India'},
+  {v:'ABROAD', t:'Outside India'}
+];
+const CITIES = ['Mumbai','Bengaluru','Pune','Hyderabad','Chennai','Kolkata','Goa','Chandigarh','Jaipur','Ahmedabad','Lucknow']
+  .map(c => ({v:c.toUpperCase(), t:c})).concat([{v:'OTHER', t:'Somewhere else in India'}]);
+const COUNTRY_TOP = [['United Kingdom','GBP'],['United States','USD'],['United Arab Emirates','USD'],['Singapore','SGD'],['Australia','AUD'],['Canada','USD'],['Germany','EUR'],['France','EUR'],['Netherlands','EUR'],['Ireland','EUR'],['Hong Kong','USD'],['New Zealand','AUD']];
+const COUNTRY_ALL = [['Austria','EUR'],['Bahrain','USD'],['Belgium','EUR'],['Bulgaria','EUR'],['Croatia','EUR'],['Cyprus','EUR'],['Czechia','EUR'],['Denmark','EUR'],['Estonia','EUR'],['Finland','EUR'],['Greece','EUR'],['Hungary','EUR'],['Indonesia','USD'],['Israel','USD'],['Italy','EUR'],['Japan','USD'],['Kenya','USD'],['Kuwait','USD'],['Latvia','EUR'],['Lithuania','EUR'],['Luxembourg','EUR'],['Malaysia','USD'],['Maldives','USD'],['Malta','EUR'],['Mauritius','USD'],['Nepal','INR'],['Norway','EUR'],['Oman','USD'],['Philippines','USD'],['Poland','EUR'],['Portugal','EUR'],['Qatar','USD'],['Saudi Arabia','USD'],['Slovakia','EUR'],['Slovenia','EUR'],['South Africa','USD'],['South Korea','USD'],['Spain','EUR'],['Sri Lanka','USD'],['Sweden','EUR'],['Switzerland','EUR'],['Thailand','USD'],['Another country','USD']];
+const COUNTRY_CUR = {};
+COUNTRY_TOP.concat(COUNTRY_ALL).forEach(([n, c]) => { COUNTRY_CUR[n] = c; });
+
+// Local price tiers. Bands are set for each market, so T2 in pounds is the
+// same "tier" as T2 in rupees even though the numbers differ.
+const CUR = {
+  INR:{sym:'₹',  loc:'en-IN', bottle:[1500,3000,6000,12000], hotel:[10000,25000,50000], day:18000, step:500},
+  USD:{sym:'$',  loc:'en-US', bottle:[15,30,60,120],        hotel:[120,300,600],       day:195,   step:5},
+  GBP:{sym:'£',  loc:'en-GB', bottle:[10,20,40,80],         hotel:[100,250,500],       day:145,   step:5},
+  EUR:{sym:'€',  loc:'en-IE', bottle:[10,20,40,80],         hotel:[110,280,550],       day:170,   step:5},
+  SGD:{sym:'S$', loc:'en-SG', bottle:[30,60,120,250],       hotel:[170,420,850],       day:250,   step:5},
+  AUD:{sym:'A$', loc:'en-AU', bottle:[20,40,80,150],        hotel:[180,450,900],       day:270,   step:5}
+};
+const EVENING_ANCHOR = 6000; // a good restaurant pairing dinner in Delhi, per person
+const CUR_CHOICES = ['INR','USD','GBP','EUR','SGD','AUD'].map(k => ({v:k, t:CUR[k].sym + ' ' + k}));
+
+const FREQ = [
+  {v:'DAILY', t:'Most days'},
+  {v:'WEEKLY', t:'A few times a week'},
+  {v:'WEEKENDS', t:'Mostly at weekends'},
+  {v:'MONTHLY', t:'Once or twice a month'},
+  {v:'RARELY', t:'Only on special occasions'}
+];
+const TRAVEL = [
+  {v:'PAST', t:'Yes, a trip planned around wine'},
+  {v:'PART', t:'Yes, wine was part of a bigger trip'},
+  {v:'CONSIDER', t:'Not yet, but I’d love to'},
+  {v:'NOT', t:'Not really my thing'}
+];
+const REGIONS = ['France','Italy','Spain','Portugal','Germany or Austria','Elsewhere in Europe','South Africa','Australia or New Zealand','The Americas','India']
+  .map((t, i) => ({v:'R' + (i + 1), t}));
+const PLAN = [
+  {v:'DIY', t:'I planned it myself', c:'I’d plan it myself', s:'Did it myself'},
+  {v:'TOUR', t:'A tour operator’s wine day', c:'Book a tour operator’s wine day', s:'Tour operator wine day'},
+  {v:'LUXURY', t:'Part of a luxury trip or hotel package', c:'Add it to a luxury trip or hotel package', s:'Luxury trip or hotel package'},
+  {v:'NETWORK', t:'A friend, club or the winery arranged it', c:'Ask a friend, a club or the winery', s:'Friend, club or winery'},
+  {v:'SPECIALIST', t:'A travel agent or wine specialist', c:'Use a travel agent or wine specialist', s:'Travel agent or wine specialist'}
+];
+const LOVED = [
+  {v:'WINEMAKER', t:'Time with the winemaker or owner'},
+  {v:'PRIVATE', t:'Having the place to ourselves'},
+  {v:'ACCESS', t:'Seeing the cellars and vines up close'},
+  {v:'FOOD', t:'Food made for the wine'},
+  {v:'STORY', t:'The stories behind the wines'},
+  {v:'HANDLED', t:'Everything ran like clockwork'},
+  {v:'SETTING', t:'Where we stayed, and the views'},
+  {v:'RARE', t:'Wines I can’t find at home'},
+  {v:'VALUE', t:'Great value for money'}
+];
+const MISSING = [
+  {v:'WINEMAKER', t:'Real time with the winemaker'},
+  {v:'PRIVATE', t:'Privacy, it felt crowded or rushed'},
+  {v:'ACCESS', t:'Going beyond the tasting room'},
+  {v:'FOOD', t:'Good food with the wine'},
+  {v:'STORY', t:'Someone to explain what we tasted'},
+  {v:'HANDLED', t:'Smooth logistics, like drivers and bookings'},
+  {v:'PERSONAL', t:'A plan that fit our taste'},
+  {v:'NONDRINK', t:'Something for the non-drinkers'},
+  {v:'VALUE', t:'Better value for money'},
+  {v:'NONE', t:'Nothing, it was perfect', x:true}
+];
+// The crux question. p = the phrase used to price their top pick later.
+const UNLOCKS = [
+  {v:'BLEND', t:'Blend your own bottle with the winemaker', p:'blending your own bottle with the winemaker'},
+  {v:'HARVEST', t:'Pick and press at harvest with the cellar team', p:'picking and pressing at harvest with the cellar team'},
+  {v:'FAMILYTABLE', t:'Dinner at the winemaker’s family table', p:'dinner at the winemaker’s family table'},
+  {v:'BIRTHYEAR', t:'Open a bottle from your birth or wedding year', p:'a bottle from your birth or wedding year'},
+  {v:'VINELUNCH', t:'A long lunch in the vines, just your group', p:'a long lunch in the vines'},
+  {v:'CHATEAU', t:'A night in the château', p:'a night in the château'},
+  {v:'TRUFFLE', t:'Hunt truffles or press olive oil with the estate family', p:'hunting truffles or pressing olive oil with the estate family'},
+  {v:'CANDLELIT', t:'A candlelit tasting in the cellar after hours', p:'a candlelit cellar tasting after hours'},
+  {v:'SECRET', t:'An estate that never opens to the public', p:'an estate that never opens to the public'},
+  {v:'ADOPT', t:'Adopt a row of vines, with updates all year', p:'your own adopted row of vines'},
+  {v:'BLINDDUEL', t:'A blind-tasting duel with the winemaker', p:'a blind-tasting duel with the winemaker'},
+  {v:'SURPRISE', t:'Surprise me', d:'Something only an insider could arrange', p:'a surprise only an insider could arrange', pin:true}
+];
+const CHANGE = [
+  {v:'FOOD', t:'Great food with the wine'},
+  {v:'TRIP', t:'If it slotted into a trip I’m already taking'},
+  {v:'NONDRINK', t:'Fun for non-drinkers too'},
+  {v:'HANDLED', t:'Someone handling everything'},
+  {v:'STAY', t:'Beautiful places to stay'},
+  {v:'PRICE', t:'The right price'},
+  {v:'NOTHING', t:'Nothing, honestly', x:true}
+];
+const OCCASIONS = ['Birthday','Anniversary or date night','Friends’ night out','Family celebration','Client or work dinner','Team event','Festive season','Just because']
+  .map((t, i) => ({v:'O' + (i + 1), t}));
+const GROUP = ['Just 2','3 to 6','7 to 12','13 to 20','More than 20'].map((t, i) => ({v:'G' + (i + 1), t}));
+const FORMATS = [
+  {v:'SUPPER', t:'Story-led supper club', d:'A long table, a theme and the tale behind every glass'},
+  {v:'PAIRING', t:'Pairing dinner at a partner restaurant', d:'A chef’s menu matched course by course'},
+  {v:'CELEB', t:'Your celebration, with our wines', d:'A birthday, anniversary or team night planned around wine'},
+  {v:'HOME', t:'At-home tasting', d:'We bring the wines and the host to your place'},
+  {v:'WINEMAKER', t:'Winemaker evening', d:'Dinner with a visiting winemaker', tag:'New'},
+  {v:'CLASS', t:'Tasting class', d:'Learn to taste with confidence in 90 minutes', tag:'New'}
+];
+const EVENING_PRICE = ['Under ₹3,000','₹3,000 to 5,000','₹5,000 to 8,000','₹8,000 to 12,000','₹12,000 or more']
+  .map((t, i) => ({v:'E' + (i + 1), t}));
+const HOST_CITY = [
+  {v:'YES', t:'Yes, count me in'},
+  {v:'MAYBE', t:'Maybe, depends on the date and format'},
+  {v:'NO', t:'Probably not'}
+];
+const ABROAD_EVENTS = [
+  {v:'LOCAL', t:'Yes, if you hosted one where I live'},
+  {v:'VISIT', t:'Yes, when I’m visiting India'},
+  {v:'GIFT', t:'As a gift for family or friends in India'},
+  {v:'NO', t:'Not for me', x:true}
+];
+const ATTRS = [
+  ['WINEMAKER','Time with the winemaker or owner'],
+  ['PRIVATE','A private setting, just your group'],
+  ['ACCESS','Behind-the-scenes access'],
+  ['FOOD','Food built around the wine'],
+  ['STORY','Learning the story behind each glass'],
+  ['HANDLED','Everything handled, door to door'],
+  ['PERSONAL','Planned around your taste'],
+  ['SETTING','A beautiful setting or estate stay'],
+  ['CELEBRATE','Built around a celebration'],
+  ['NONDRINK','Fun for non-drinkers too'],
+  ['RARE','Wines you can’t get at home'],
+  ['VALUE','Clear value for money']
+];
+const ATTR = {};
+ATTRS.forEach(([k, t]) => { ATTR[k] = t; });
+const HOLDS = [
+  {v:'PRICE', t:'The price'},
+  {v:'DIY', t:'Not sure it beats doing it myself'},
+  {v:'BRAND', t:'Don’t know Cork To Table yet'},
+  {v:'TIME', t:'Finding the time'},
+  {v:'GROUP', t:'Getting my group to agree'},
+  {v:'NONDRINK', t:'Non-drinkers in my group'},
+  {v:'DEPTH', t:'Feeling out of my depth with wine'},
+  {v:'NOTHING', t:'Nothing really', x:true}
+];
+const AGE = ['21 to 24','25 to 34','35 to 44','45 to 54','55 to 64','65 or over'].map((t, i) => ({v:'AGE' + (i + 1), t}));
+const WITH = [
+  {v:'PARTNER', t:'My partner'},
+  {v:'FRIENDS', t:'Friends'},
+  {v:'KIDS', t:'Family with kids'},
+  {v:'FAMILY', t:'Grown-up family'},
+  {v:'SOLO', t:'Solo'},
+  {v:'WORK', t:'Work colleagues'}
+];
+const PERSONAS = {
+  CD:{name:'Cellar Detective',
+      desc:'You read the back label first and ask the question nobody else thought of. Soils, vintages, the winemaker’s quirks: you want the whole story, and the rare bottle at the end of it.',
+      match:'An Immerse journey: time with the winemaker, the private cellar and a dinner to remember.'},
+  LT:{name:'Long-Table Host',
+      desc:'Wine, for you, is a reason to gather. Good food, a full table and a toast that runs a little long make the perfect evening.',
+      match:'A long-table supper club, or your own celebration built around wine.'},
+  CE:{name:'Curious Explorer',
+      desc:'Every bottle is a small adventure. You love learning as you sip, and you’re happiest when someone opens a door you didn’t know was there.',
+      match:'A tasting class to start, then a Sip journey: one family estate, done beautifully.'},
+  SW:{name:'Slow Wanderer',
+      desc:'Your ideal day ends with a long lunch in the vines. Beautiful places, an unhurried pace and every detail taken care of.',
+      match:'A Savour journey: two family estates and a long paired lunch.'},
+  FC:{name:'Flavour Chaser',
+      desc:'You taste with your fork as much as your glass. A great pairing makes your night, and you remember meals by what was poured.',
+      match:'A pairing dinner, course by course, with the chef and the winemaker in the room.'}
+};
+
+/* ---------------- State ---------------- */
+const blankAnswers = () => ({
+  q1:[], q2:null, q3:null, city:null, country:'', cur:'INR', q4f:null, q4s:null, q5:null,
+  a1r:null, a1p:null, a2l:[], a2m:[], a3:[], a0:[],
+  b1o:[], b1g:null, b2:[], b3p:null, b3c:null, b0:[],
+  md:[{most:null, least:null}, {most:null, least:null}, {most:null, least:null}],
+  c2p:null, c2h:[], c3age:null, c3with:null, c3hotel:null, c4:'', optin:false, email:''
+});
+const S = {step:'intro', mdRound:0, a:blankAnswers(), mdSets:null, a3Order:null, started:null, done:false, persona:null,
+           showErr:false, hint:'', sending:false, sendError:''};
+const SAVED = ['step','mdRound','a','mdSets','a3Order','started','done','persona'];
+function save() {
+  try { const o = {}; SAVED.forEach(k => { o[k] = S[k]; }); sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+}
+function load() {
+  try { const o = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (o && o.a) SAVED.forEach(k => { if (k in o) S[k] = o[k]; }); } catch (e) {}
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+/* ---------------- Helpers ---------------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (cur, n) => n.toLocaleString(CUR[cur].loc);
+const money = (cur, n) => CUR[cur].sym + num(cur, n);
+const need = (ok, msg) => ok ? '' : msg;
+function trav() {
+  const q = S.a.q5;
+  return (q === 'CONSIDER') ? 'consider' : (q === 'NOT') ? 'not' : 'past'; // unanswered counts as the longest route
+}
+function locGroup() { return S.a.q3 === 'ABROAD' ? 'Outside India' : S.a.q3 === 'INDIA' ? 'Other India' : 'Delhi NCR'; }
+
+// The route through the survey. Until a branching answer is known, the
+// longest likely route is assumed, so the progress bar never jumps back.
+function path() {
+  const p = ['q1','q2','q3','q4','q5'], t = trav();
+  if (t === 'past') p.push('a1','a2','a3'); else if (t === 'consider') p.push('a1','a3'); else p.push('a0');
+  if (S.a.q3 === 'ABROAD') p.push('b0'); else p.push('b1','b2','b3');
+  p.push('c1','c2','c3','c4');
+  return p;
+}
+function bandOpts(kind) {
+  const cur = CUR[S.a.cur] ? S.a.cur : 'INR', b = kind === 'bottle' ? CUR[cur].bottle : CUR[cur].hotel, pre = kind === 'bottle' ? 'T' : 'H';
+  const out = [{v:pre + '1', t:'Under ' + money(cur, b[0])}];
+  for (let k = 1; k < b.length; k++) out.push({v:pre + (k + 1), t:money(cur, b[k - 1]) + ' to ' + num(cur, b[k])});
+  out.push({v:pre + (b.length + 1), t:money(cur, b[b.length - 1]) + ' or more'});
+  if (kind === 'hotel') out.push({v:'NA', t:'Prefer not to say'});
+  return out;
+}
+function regionOpts() { return trav() === 'past' ? REGIONS : REGIONS.concat([{v:'UNSURE', t:'Not sure yet'}]); }
+function planOpts() {
+  const past = trav() === 'past';
+  return PLAN.map(o => ({v:o.v, t:past ? o.t : o.c, s:o.s})).concat(past ? [] : [{v:'UNSURE', t:'Not sure yet'}]);
+}
+function premiumFrame() {
+  if (trav() !== 'not') return 'journey';
+  return S.a.q3 === 'ABROAD' ? null : 'evening';
+}
+function premiumOpts() {
+  const fr = premiumFrame();
+  if (!fr) return [];
+  const cur = fr === 'evening' ? 'INR' : (CUR[S.a.cur] ? S.a.cur : 'INR');
+  const c = CUR[cur], base = fr === 'evening' ? EVENING_ANCHOR : c.day, r = x => Math.round(x / c.step) * c.step;
+  const p25 = r(base * 1.25), p50 = r(base * 1.5), p100 = base * 2, unit = fr === 'evening' ? 'evening' : 'day';
+  return [
+    {v:'P0', t:'Same as a standard ' + unit, d:'About ' + money(cur, base) + ' a person'},
+    {v:'P25', t:'Up to 25% more', d:'Up to about ' + money(cur, p25)},
+    {v:'P50', t:'25 to 50% more', d:'About ' + money(cur, p25) + ' to ' + num(cur, p50)},
+    {v:'P100', t:'50 to 100% more', d:'About ' + money(cur, p50) + ' to ' + num(cur, p100)},
+    {v:'P100+', t:'Double or more', d:money(cur, p100) + ' or more'}
+  ].map(o => Object.assign(o, {s:o.t + ' (' + o.d.charAt(0).toLowerCase() + o.d.slice(1) + ')'}));
+}
+function topUnlock() { const v = validMany('a3')[0]; return UNLOCKS.find(u => u.v === v); }
+function cityName() { const c = CITIES.find(x => x.v === S.a.city); return c && c.v !== 'OTHER' ? c.t : 'your city'; }
+
+// Every question's answer list. multi = pick several, max = cap, rank = tap order counts.
+const F = {
+  q1:{multi:true, max:3, opts:() => STYLES},
+  q2:{opts:() => CONFIDENCE},
+  q3:{opts:() => HOME},
+  city:{opts:() => CITIES},
+  cur:{opts:() => CUR_CHOICES},
+  q4f:{opts:() => FREQ},
+  q4s:{opts:() => bandOpts('bottle')},
+  q5:{opts:() => TRAVEL},
+  a1r:{opts:regionOpts},
+  a1p:{opts:planOpts},
+  a2l:{multi:true, max:2, opts:() => LOVED},
+  a2m:{multi:true, max:2, opts:() => MISSING},
+  a3:{multi:true, max:3, rank:true, opts:() => UNLOCKS},
+  a0:{multi:true, max:2, opts:() => CHANGE},
+  b1o:{multi:true, max:3, opts:() => OCCASIONS},
+  b1g:{opts:() => GROUP},
+  b2:{multi:true, max:2, opts:() => FORMATS},
+  b3p:{opts:() => EVENING_PRICE},
+  b3c:{opts:() => HOST_CITY},
+  b0:{multi:true, max:3, opts:() => ABROAD_EVENTS},
+  c2p:{opts:premiumOpts},
+  c2h:{multi:true, max:2, opts:() => HOLDS},
+  c3age:{opts:() => AGE},
+  c3with:{opts:() => WITH},
+  c3hotel:{optional:true, opts:() => bandOpts('hotel')}
+};
+// Only count answers that still exist in the current version of a list
+// (for example after someone goes back and changes their home country).
+function validOne(field) { const v = S.a[field]; return F[field].opts().some(o => o.v === v) ? v : null; }
+function validMany(field) { const ok = F[field].opts().map(o => o.v); return S.a[field].filter(v => ok.includes(v)); }
+function labelOf(field, v) { const o = F[field].opts().find(x => x.v === v); return o ? (o.s || o.t) : BLANK; }
+
+/* ---------------- Building blocks ---------------- */
+function title(text, note, cls) {
+  return '<h1 class="title' + (cls ? ' ' + cls : '') + '" tabindex="-1">' + text + '</h1>' + (note ? '<p class="note">' + note + '</p>' : '');
+}
+function sub(text, note) {
+  return '<h2 class="sub' + (note ? ' has-note' : '') + '">' + text + '</h2>' + (note ? '<p class="note">' + note + '</p>' : '');
+}
+function isOn(field, v) { const f = F[field], val = S.a[field]; return f.multi ? val.includes(v) : val === v; }
+function cards(field, o) {
+  o = o || {};
+  const f = F[field], list = o.list || f.opts(), val = S.a[field];
+  return '<div class="opts' + (o.cls ? ' ' + o.cls : '') + '" role="group">' + list.map(op => {
+    const on = isOn(field, op.v);
+    let mark = '';
+    if (f.multi && on) mark = f.rank ? String(val.indexOf(op.v) + 1) : '✓';
+    return '<button type="button" class="opt ' + (f.multi ? 'multi' : 'single') + '" data-f="' + field + '" data-v="' + esc(op.v) + '" aria-pressed="' + on + '">' +
+      '<span class="mark" aria-hidden="true">' + mark + '</span>' +
+      '<span class="txt"><span class="t">' + esc(op.t) + '</span>' + (op.d ? '<span class="d">' + esc(op.d) + '</span>' : '') + '</span>' +
+      (op.tag ? '<span class="tag">' + esc(op.tag) + '</span>' : '') + '</button>';
+  }).join('') + '</div>';
+}
+function chips(field, o) {
+  o = o || {};
+  const list = o.list || F[field].opts();
+  return '<div class="chips" role="group">' + list.map(op =>
+    '<button type="button" class="chip" data-f="' + field + '" data-v="' + esc(op.v) + '" aria-pressed="' + isOn(field, op.v) + '">' + esc(op.t) + '</button>'
+  ).join('') + '</div>';
+}
+function countrySelect() {
+  const opt = ([n]) => '<option value="' + esc(n) + '"' + (S.a.country === n ? ' selected' : '') + '>' + esc(n) + '</option>';
+  return '<label class="sr-only" for="country">Country</label><select id="country"><option value="">Choose your country</option>' +
+    '<optgroup label="Most common">' + COUNTRY_TOP.map(opt).join('') + '</optgroup>' +
+    '<optgroup label="All countries">' + COUNTRY_ALL.map(opt).join('') + '</optgroup></select>';
+}
+function mostLeast(r) {
+  const set = S.mdSets[r], sel = S.a.md[r];
+  return '<div class="md-head" aria-hidden="true"><span>Most</span><span></span><span>Least</span></div>' + set.map(code => {
+    const m = sel.most === code, l = sel.least === code, txt = esc(ATTR[code]);
+    return '<div class="md-row' + (m ? ' is-most' : '') + (l ? ' is-least' : '') + '">' +
+      '<button type="button" class="md-btn most" data-md="most" data-v="' + code + '" aria-pressed="' + m + '" aria-label="Most important: ' + txt + '"><span class="dot">' + (m ? '✓' : '') + '</span></button>' +
+      '<span class="md-t">' + txt + '</span>' +
+      '<button type="button" class="md-btn least" data-md="least" data-v="' + code + '" aria-pressed="' + l + '" aria-label="Least important: ' + txt + '"><span class="dot">' + (l ? '✕' : '') + '</span></button></div>';
+  }).join('');
+}
+
+/* ---------------- The screens ---------------- */
+const STEPS = {
+  q1:{label:'Your glass',
+    html:() => title('What’s usually in your glass?', 'Pick up to 3.') + cards('q1', {cls:'two'}),
+    check:() => need(S.a.q1.length, 'Pick at least one to carry on.')},
+  q2:{label:'Your glass', auto:true,
+    html:() => title('Which one sounds most like you?') + cards('q2'),
+    check:() => need(S.a.q2, 'Pick one to carry on.')},
+  q3:{label:'Home base',
+    html:() => {
+      let h = title('Where do you call home?') + cards('q3');
+      if (S.a.q3 === 'INDIA') h += sub('Which city?') + chips('city');
+      if (S.a.q3 === 'ABROAD') h += sub('Which country?') + countrySelect() +
+        sub('Show prices in', 'Set from your country. Change it if you like.') + chips('cur');
+      return h;
+    },
+    check:() => !S.a.q3 ? 'Pick one to carry on.' :
+      (S.a.q3 === 'INDIA' && !validOne('city')) ? 'Pick your city to carry on.' :
+      (S.a.q3 === 'ABROAD' && !S.a.country) ? 'Pick your country to carry on.' : ''},
+  q4:{label:'Your glass',
+    html:() => title('How often do you drink wine?') + chips('q4f') +
+      sub('And what do you usually spend on a bottle from a shop?', 'Roughly is fine.') + chips('q4s'),
+    check:() => !S.a.q4f ? 'Pick how often to carry on.' : need(validOne('q4s'), 'Pick a price to carry on.')},
+  q5:{label:'Wine travel', auto:true,
+    html:() => title('Have you ever travelled for wine?', 'Any winery or wine region counts, Nashik included.') + cards('q5'),
+    check:() => need(S.a.q5, 'Pick one to carry on.')},
+  a1:{label:'Wine travel',
+    html:() => {
+      const past = trav() === 'past';
+      return title(past ? 'Think of your last wine trip. Where was it?' : 'Where would your first wine trip be?') + chips('a1r') +
+        sub(past ? 'And who planned it?' : 'And how would you plan it?') + cards('a1p');
+    },
+    check:() => !validOne('a1r') ? 'Pick a place to carry on.' : need(validOne('a1p'), 'Pick one way of planning to carry on.')},
+  a2:{label:'Wine travel',
+    html:() => title('What made it special?', 'Pick up to 2.') + chips('a2l') + sub('And what was missing?', 'Pick up to 2.') + chips('a2m'),
+    check:() => !S.a.a2l.length ? 'Pick at least one highlight to carry on.' : need(S.a.a2m.length, 'Pick what was missing, or “Nothing, it was perfect”.')},
+  a3:{label:'Wine travel',
+    html:() => title('What should a wine travel partner unlock that you couldn’t arrange by emailing the estate yourself?', 'Pick up to 3, favourite first.', 'long') +
+      cards('a3', {cls:'wide', list:S.a3Order.map(v => UNLOCKS.find(u => u.v === v))}),
+    check:() => need(S.a.a3.length, 'Pick at least one to carry on.')},
+  a0:{label:'Wine travel',
+    html:() => title('Fair enough! What might change your mind?', 'Pick up to 2.') + cards('a0'),
+    check:() => need(S.a.a0.length, 'Pick at least one to carry on.')},
+  b1:{label:'Evenings in the city',
+    html:() => title('What would bring you to a wine evening?', 'Pick up to 3.') + chips('b1o') + sub('And how many of you, usually?') + chips('b1g'),
+    check:() => !S.a.b1o.length ? 'Pick at least one occasion to carry on.' : need(S.a.b1g, 'Pick a group size to carry on.')},
+  b2:{label:'Evenings in the city',
+    html:() => title('Which of these would you book?', 'Pick up to 2.') + cards('b2', {cls:'wide'}),
+    check:() => need(S.a.b2.length, 'Pick at least one to carry on.')},
+  b3:{label:'Evenings in the city',
+    html:() => {
+      let h = title('What feels right per person for an evening like that?', 'Food and wine included.') + cards('b3p');
+      if (S.a.q3 === 'INDIA') h += sub('Would you come if we hosted one in ' + esc(cityName()) + '?') + cards('b3c');
+      return h;
+    },
+    check:() => !S.a.b3p ? 'Pick a price to carry on.' : need(S.a.q3 !== 'INDIA' || S.a.b3c, 'Tell us about your city to carry on.')},
+  b0:{label:'Evenings with us',
+    html:() => title('Would a Cork To Table evening tempt you?', 'We host in Delhi for now. Pick any that fit.') + cards('b0'),
+    check:() => need(S.a.b0.length, 'Pick at least one to carry on.')},
+  c1:{label:'What matters most',
+    html:() => title('What matters most to you in a wine experience?', 'Round ' + (S.mdRound + 1) + ' of 3. Tap one Most and one Least.') + mostLeast(S.mdRound),
+    check:() => { const r = S.a.md[S.mdRound]; return need(r.most && r.least, 'Pick one Most and one Least to carry on.'); }},
+  c2:{label:'Almost there',
+    html:() => {
+      const fr = premiumFrame();
+      if (!fr) return title('What holds you back from booking wine experiences?', 'Pick up to 2.') + chips('c2h');
+      let ctx;
+      if (fr === 'journey') {
+        const cur = CUR[S.a.cur] ? S.a.cur : 'INR', u = topUnlock();
+        ctx = 'A good small-group wine day in Europe costs about ' + money(cur, CUR[cur].day) + ' a person. Picture a private version for your group, built around ' + esc(u ? u.p : 'something only an insider could arrange') + '.';
+      } else {
+        ctx = 'A good restaurant pairing dinner costs about ' + money('INR', EVENING_ANCHOR) + ' a person. Picture a private one for your group, hosted by a winemaker or sommelier.';
+      }
+      return title(fr === 'journey' ? 'What would a private version be worth to you?' : 'What would a private evening be worth to you?') +
+        '<p class="context">' + ctx + '</p>' + cards('c2p') +
+        sub('And what holds you back from booking experiences like this?', 'Pick up to 2.') + chips('c2h');
+    },
+    check:() => (premiumFrame() && !validOne('c2p')) ? 'Pick what it’s worth to you to carry on.' : need(S.a.c2h.length, 'Pick what holds you back, or “Nothing really”.')},
+  c3:{label:'About you',
+    html:() => title('Last bits about you.') + sub('Your age') + chips('c3age') + sub('Who do you usually travel with?') + chips('c3with') +
+      sub('What do you usually spend on a hotel per night when you travel?', 'Optional.') + chips('c3hotel'),
+    check:() => !S.a.c3age ? 'Pick your age band to carry on.' : need(S.a.c3with, 'Pick who you travel with to carry on.')},
+  c4:{label:'One last thing',
+    html:() => {
+      const a = S.a;
+      return title('If we could make one wine experience happen for you, anywhere, what would it be?', 'Optional. Dream big, we like a challenge.', 'long') +
+        '<label class="sr-only" for="dream">Your dream wine experience</label>' +
+        '<textarea id="dream" maxlength="2000" placeholder="A harvest lunch in Piedmont with my parents…">' + esc(a.c4) + '</textarea>' +
+        '<div class="guest"><label class="check"><input type="checkbox" id="optin"' + (a.optin ? ' checked' : '') + '><span class="box" aria-hidden="true"></span>' +
+        '<span>Add me to the Cork To Table guest list</span></label>' +
+        '<p class="fine">First dibs on new evenings and journeys. We’ll only email you about Cork To Table, never share your address, and you can unsubscribe any time. <a href="https://corktotable.co/privacy" target="_blank" rel="noopener">Privacy policy</a></p>' +
+        (a.optin ? '<div class="email-wrap"><label class="sr-only" for="email">Your email</label><input type="email" id="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="' + esc(a.email) + '"></div>' : '') +
+        '</div><input class="hp" type="text" id="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">';
+    },
+    check:() => !S.a.optin ? '' : !S.a.email ? 'Add your email, or untick the guest list box.' : need(EMAIL_RE.test(S.a.email), 'That email doesn’t look quite right.')}
+};
+
+/* ---------------- Wine personality ---------------- */
+function personality() {
+  const s = {CD:0, LT:0, CE:0, SW:0, FC:0}, a = S.a, p = path();
+  const add = list => (list || []).forEach(([k, n]) => { s[k] += n; });
+  add({BEGINNER:[['CE',2]], REGULAR:[['LT',1],['SW',.5],['FC',.5]], ENTHUSIAST:[['CD',1.5],['FC',1]], COLLECTOR:[['CD',2.5]]}[a.q2]);
+  const style = {BOLDRED:[['FC',1]], LIGHTRED:[['CD',.5],['SW',.5]], CRISPWHITE:[['SW',1]], RICHWHITE:[['FC',1]], ROSE:[['LT',.5],['SW',.5]],
+                 BUBBLES:[['LT',1]], SWEET:[['FC',.5],['CE',.5]], ORANGE:[['CD',1],['CE',.5]], ANY:[['LT',1],['CE',.5]]};
+  validMany('q1').forEach(v => add(style[v]));
+  const attr = {WINEMAKER:'CD', PRIVATE:'SW', ACCESS:'CD', FOOD:'FC', STORY:'CE', HANDLED:'SW', PERSONAL:'CE', SETTING:'SW',
+                CELEBRATE:'LT', NONDRINK:'LT', RARE:'CD', VALUE:'CE'};
+  a.md.forEach(r => { if (r.most) s[attr[r.most]] += 1.5; if (r.least) s[attr[r.least]] -= .5; });
+  const unlock = {SECRET:'CD', BLINDDUEL:'CD', FAMILYTABLE:'LT', BIRTHYEAR:'LT', HARVEST:'CE', SURPRISE:'CE', ADOPT:'CE',
+                  VINELUNCH:'SW', CHATEAU:'SW', TRUFFLE:'FC', BLEND:'FC', CANDLELIT:'FC'};
+  if (p.includes('a3')) validMany('a3').forEach((v, i) => { s[unlock[v]] += i === 0 ? 1.5 : 1; });
+  const fmt = {SUPPER:[['LT',.5],['CE',.5]], PAIRING:[['FC',1]], CELEB:[['LT',1]], HOME:[['LT',.5],['SW',.5]], WINEMAKER:[['CD',1]], CLASS:[['CE',1]]};
+  if (p.includes('b2')) validMany('b2').forEach(v => add(fmt[v]));
+  add({PAST:[['CD',.5],['SW',.5]], PART:[['SW',.5]], CONSIDER:[['CE',.5]], NOT:[['LT',.5]]}[a.q5]);
+  add({PARTNER:[['SW',.5]], FRIENDS:[['LT',.5]], KIDS:[['LT',.5]], FAMILY:[['LT',.5]], SOLO:[['CE',.5]]}[a.c3with]);
+  return ['FC','SW','CE','LT','CD'].reduce((best, k) => s[k] > s[best] ? k : best, 'FC');
+}
+
+/* ---------------- What gets sent ---------------- */
+// Every reply carries the same fields in the same order, so the export
+// lines up as one tidy table. "Not shown" = that route skipped the question.
+// "-" = shown but left blank (only possible on optional questions).
+function device() {
+  const w = Math.min(window.innerWidth || 9999, (window.screen && screen.width) || 9999);
+  const touch = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+  if (touch && w < 768) return 'Mobile';
+  if (touch) return 'Tablet';
+  return 'Desktop';
+}
+function buildPayload() {
+  const a = S.a, p = path(), has = id => p.includes(id), t = trav(), india = a.q3 === 'INDIA', abroad = a.q3 === 'ABROAD';
+  const one = (field, show) => (show === false) ? NS : (validOne(field) ? labelOf(field, a[field]) : BLANK);
+  const many = (field, show) => { if (show === false) return NS; const v = validMany(field); return v.length ? v.map(x => labelOf(field, x)).join('; ') : BLANK; };
+  const persona = PERSONAS[S.persona || personality()].name;
+  const fr = premiumFrame(), cur = abroad && CUR[a.cur] ? a.cur : 'INR';
+  const a3 = has('a3') ? validMany('a3') : null;
+  const d = {};
+  d['00 Wave'] = WAVE;
+  d['01 Source'] = REF;
+  d['02 Version'] = SURVEY_VERSION;
+  d['03 Path'] = locGroup() + ' · ' + ({past:'Past wine traveller', consider:'Would consider', not:'Not my thing'})[t];
+  d['04 Questions shown'] = String(p.length);
+  d['05 Personality'] = persona;
+  d['06 Seconds taken'] = S.started ? String(Math.round((Date.now() - S.started) / 1000)) : BLANK;
+  d['07 Device'] = device();
+  d['08 Submitted (UTC)'] = new Date().toISOString().replace('T', ' ').slice(0, 19);
+  d['09 Location'] = a.q3 === 'DEL' ? 'Delhi NCR' : india ? one('city') : (a.country || BLANK);
+  d['10 Q1 Styles'] = many('q1');
+  d['11 Q2 Confidence'] = one('q2');
+  d['12 Q3 Home'] = one('q3');
+  d['13 Q3 City'] = one('city', india);
+  d['14 Q3 Country'] = abroad ? (a.country || BLANK) : NS;
+  d['15 Currency'] = cur;
+  d['16 Q4 How often'] = one('q4f');
+  d['17 Q4 Bottle tier'] = validOne('q4s') || BLANK;
+  d['18 Q4 Bottle spend'] = one('q4s');
+  d['19 Q5 Wine travel'] = one('q5');
+  d['20 A1 Region'] = one('a1r', has('a1'));
+  d['21 A1 Planned by'] = one('a1p', has('a1'));
+  d['22 A2 Loved'] = many('a2l', has('a2'));
+  d['23 A2 Missing'] = many('a2m', has('a2'));
+  d['24 A3 Pick 1'] = !a3 ? NS : a3[0] ? labelOf('a3', a3[0]) : BLANK;
+  d['25 A3 Pick 2'] = !a3 ? NS : a3[1] ? labelOf('a3', a3[1]) : BLANK;
+  d['26 A3 Pick 3'] = !a3 ? NS : a3[2] ? labelOf('a3', a3[2]) : BLANK;
+  d['27 A3 Order shown'] = !a3 ? NS : S.a3Order.join(', ');
+  d['28 A0 Change my mind'] = many('a0', has('a0'));
+  d['30 B1 Occasions'] = many('b1o', has('b1'));
+  d['31 B1 Group size'] = one('b1g', has('b1'));
+  d['32 B2 Formats'] = many('b2', has('b2'));
+  d['33 B3 Price per person'] = one('b3p', has('b3'));
+  d['34 B3 Would come in my city'] = one('b3c', has('b3') && india);
+  d['35 B0 Evenings (outside India)'] = many('b0', has('b0'));
+  S.mdSets.forEach((set, r) => {
+    const n = 40 + r * 3;
+    d[n + ' C1 R' + (r + 1) + ' Shown'] = set.join(', ');
+    d[(n + 1) + ' C1 R' + (r + 1) + ' Most'] = a.md[r].most || BLANK;
+    d[(n + 2) + ' C1 R' + (r + 1) + ' Least'] = a.md[r].least || BLANK;
+  });
+  ATTRS.forEach(([code], k) => {
+    let sc = 0;
+    a.md.forEach(r => { if (r.most === code) sc += 1; if (r.least === code) sc -= 1; });
+    d[(50 + k) + ' C1 Score ' + code] = String(sc);
+  });
+  d['70 C2 Premium frame'] = !fr ? NS : fr === 'journey' ? 'Private wine day' : 'Private hosted evening';
+  d['71 C2 Premium anchor'] = !fr ? NS : fr === 'journey' ? money(cur, CUR[cur].day) : money('INR', EVENING_ANCHOR);
+  d['72 C2 Priced on'] = !fr ? NS : fr === 'journey' ? (a3 && a3[0] ? labelOf('a3', a3[0]) : BLANK) : 'Winemaker or sommelier hosting';
+  d['73 C2 Premium'] = one('c2p', !!fr);
+  d['74 C2 Premium code'] = !fr ? NS : (validOne('c2p') || BLANK);
+  d['75 C2 Holds back'] = many('c2h');
+  d['80 C3 Age'] = one('c3age');
+  d['81 C3 Travels with'] = one('c3with');
+  d['82 C3 Hotel tier'] = validOne('c3hotel') || BLANK;
+  d['83 C3 Hotel per night'] = one('c3hotel');
+  d['90 C4 Dream experience'] = a.c4.trim() ? a.c4.trim().slice(0, 2000) : BLANK;
+  const opted = a.optin && EMAIL_RE.test(a.email);
+  d['91 C5 Guest list'] = opted ? 'Yes' : 'No';
+  d['92 C5 Email'] = opted ? a.email : BLANK;
+  const tag = WAVE === 'test' ? '[TEST] ' : WAVE === 'pilot' ? '[PILOT] ' : '';
+  d._subject = tag + 'C2T survey · wave ' + WAVE + ' · ' + locGroup() + ' · ' + persona;
+  if (opted) d._replyto = a.email;
+  const hp = document.getElementById('hp');
+  if (hp && hp.value) d._gotcha = hp.value;
+  return d;
+}
+
+/* ---------------- Rendering ---------------- */
+const app = document.getElementById('app');
+const topEl = document.getElementById('top');
+const counterEl = document.getElementById('counter');
+const fillEl = document.getElementById('fill');
+let advTok = 0;
+let viaKeyboard = false; // true when the last tap came from a keyboard, so focus can stay put
+
+function introHTML(anim) {
+  return '<section class="screen center' + (anim ? ' anim' : '') + '">' +
+    '<img class="intro-logo" src="' + LOGO + '" alt="Cork To Table">' +
+    '<p class="label">A three-minute guest survey</p>' +
+    title('What’s your wine personality?', '', 'big') +
+    '<div class="intro-copy"><p>Hi, I’m Rohan, founder of Cork To Table. I host wine evenings in Delhi and plan wine journeys to family estates abroad.</p>' +
+    '<p>I’m shaping next year’s experiences and would love your help. It takes about 3 minutes, and at the end you’ll meet your wine personality.</p>' +
+    '<p class="sign">Cheers! Rohan</p></div>' +
+    '<button type="button" class="btn" data-act="start">Let’s begin</button>' +
+    '<p class="fine start-fine">By starting, you confirm you’re of legal drinking age where you live. Your answers stay anonymous unless you share your email at the end.</p>' +
+    '</section>';
+}
+function shareLink(name) {
+  const base = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : 'https://corktotable.co/survey';
+  const url = base + '?w=' + encodeURIComponent(WAVE) + '&ref=share';
+  const text = 'I’m a ' + name + '! What’s your wine personality? Cork To Table’s 3-minute survey will tell you: ' + url;
+  return 'https://wa.me/?text=' + encodeURIComponent(text);
+}
+function thanksHTML(anim) {
+  const P = PERSONAS[S.persona || personality()];
+  const opted = S.a.optin && EMAIL_RE.test(S.a.email);
+  return '<section class="screen center thanks' + (anim ? ' anim' : '') + '">' +
+    '<img class="intro-logo small" src="' + LOGO + '" alt="Cork To Table">' +
+    '<div class="gold-line"></div><p class="label">Thank you</p><p class="kicker">Your wine personality</p>' +
+    title('The ' + P.name, '', 'big') +
+    '<p class="persona">' + esc(P.desc) + '</p>' +
+    '<div class="match"><p class="label">Your Cork To Table match</p><p class="match-t">' + esc(P.match) + '</p></div>' +
+    (opted ? '<p class="note">You’re on the guest list. First invitations will land in your inbox.</p>' : '') +
+    '<a class="btn ghost" id="share" href="' + esc(shareLink(P.name)) + '" target="_blank" rel="noopener">Share on WhatsApp</a>' +
+    '<p class="fine">Compare personalities with a friend.</p>' +
+    '<p class="sign">Thank you for helping shape what we pour next. Cheers, Rohan</p>' +
+    '<p class="fine"><a href="https://corktotable.co">corktotable.co</a></p></section>';
+}
+function focusKey(el) {
+  if (!el || !el.dataset) return null;
+  if (el.dataset.f) return '[data-f="' + el.dataset.f + '"][data-v="' + el.dataset.v + '"]';
+  if (el.dataset.md) return '[data-md="' + el.dataset.md + '"][data-v="' + el.dataset.v + '"]';
+  if (el.dataset.act) return '[data-act="' + el.dataset.act + '"]';
+  return el.id ? '#' + el.id : null;
+}
+function render(anim) {
+  const st = S.step;
+  const inQuestions = st !== 'intro' && st !== 'thanks';
+  topEl.hidden = !inQuestions;
+  const ae = document.activeElement;
+  const isField = ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+  const keep = (anim || !(viaKeyboard || isField)) ? null : focusKey(ae);
+  if (st === 'intro') app.innerHTML = introHTML(anim);
+  else if (st === 'thanks') app.innerHTML = thanksHTML(anim);
+  else {
+    const p = path(), i = Math.max(0, p.indexOf(st)), def = STEPS[st];
+    counterEl.textContent = 'Question ' + (i + 1) + ' of ' + p.length;
+    const frac = (i + (st === 'c1' ? (S.mdRound + 1) / 3 : 1)) / p.length;
+    fillEl.style.width = (Math.min(1, frac) * 100).toFixed(2) + '%';
+    const problem = def.check();
+    const msg = S.sendError || S.hint || (S.showErr ? problem : '');
+    const btn = st === 'c4' ? (S.sending ? 'Pouring your results…' : 'Reveal my wine personality') : (st === 'c1' && S.mdRound < 2 ? 'Next round' : 'Continue');
+    app.innerHTML = '<section class="screen' + (anim ? ' anim' : '') + '" data-step="' + st + '">' +
+      '<p class="label">' + def.label + '</p>' + def.html() +
+      '<p class="err" role="status" aria-live="polite">' + esc(msg) + '</p>' +
+      '<div class="nav"><button type="button" class="back" data-act="back">← Back</button>' +
+      '<button type="button" class="btn' + (problem ? ' dim' : '') + '" data-act="next"' + (S.sending ? ' disabled' : '') + '>' + btn + '</button></div></section>';
+  }
+  if (anim) {
+    window.scrollTo(0, 0);
+    const h = app.querySelector('.title');
+    if (h) h.focus({preventScroll:true});
+  } else if (keep) {
+    const el = app.querySelector(keep);
+    if (el) el.focus({preventScroll:true});
+  }
+}
+
+/* ---------------- Actions ---------------- */
+function resetMessages() { S.showErr = false; S.hint = ''; S.sendError = ''; }
+function pick(field, v) {
+  const f = F[field], a = S.a;
+  if (!f) return;
+  resetMessages();
+  if (!f.multi) {
+    a[field] = (f.optional && a[field] === v) ? null : v;
+    if (field === 'q3') a.cur = v === 'ABROAD' ? (COUNTRY_CUR[a.country] || 'USD') : 'INR';
+  } else {
+    const list = f.opts(), opt = list.find(o => o.v === v);
+    let arr = validMany(field);
+    if (arr.includes(v)) arr = arr.filter(x => x !== v);
+    else if (opt && opt.x) arr = [v];
+    else {
+      arr = arr.filter(x => !(list.find(o => o.v === x) || {}).x);
+      if (arr.length >= f.max) { S.hint = 'You can pick up to ' + f.max + '. Tap one to swap it out.'; render(false); return; }
+      arr.push(v);
+    }
+    a[field] = arr;
+  }
+  save();
+  render(false);
+  const step = STEPS[S.step];
+  if (!f.multi && step && step.auto && !step.check()) {
+    const tok = ++advTok, at = S.step;
+    setTimeout(() => { if (tok === advTok && S.step === at) next(); }, 320);
+  }
+}
+function pickMostLeast(kind, code) {
+  const r = S.a.md[S.mdRound];
+  resetMessages();
+  if (kind === 'most') { r.most = r.most === code ? null : code; if (r.least === code) r.least = null; }
+  else { r.least = r.least === code ? null : code; if (r.most === code) r.most = null; }
+  save();
+  render(false);
+}
+function start() { if (!S.started) S.started = Date.now(); S.step = 'q1'; save(); render(true); }
+function next() {
+  advTok++;
+  if (S.sending) return;
+  const st = S.step, def = STEPS[st];
+  if (def.check()) { S.showErr = true; S.hint = ''; render(false); return; }
+  resetMessages();
+  if (st === 'c1' && S.mdRound < 2) { S.mdRound++; save(); render(true); return; }
+  if (st === 'c4') { submit(); return; }
+  const p = path();
+  S.step = p[p.indexOf(st) + 1];
+  if (S.step === 'c1') S.mdRound = 0;
+  save();
+  render(true);
+}
+function back() {
+  advTok++;
+  if (S.sending) return;
+  resetMessages();
+  const st = S.step;
+  if (st === 'c1' && S.mdRound > 0) { S.mdRound--; save(); render(true); return; }
+  const p = path(), i = p.indexOf(st);
+  if (i <= 0) S.step = 'intro';
+  else { S.step = p[i - 1]; if (S.step === 'c1') S.mdRound = 2; }
+  save();
+  render(true);
+}
+async function submit() {
+  if (S.sending) return;
+  S.persona = personality();
+  const payload = buildPayload();
+  window.__c2t.lastPayload = payload;
+  S.sending = true;
+  render(false);
+  try {
+    if (DRY) {
+      console.info('[C2T survey] Preview mode, nothing was sent.', payload);
+      await new Promise(r => setTimeout(r, 400));
+    } else {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method:'POST',
+        headers:{'Content-Type':'application/json', 'Accept':'application/json'},
+        body:JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('error ' + res.status);
+    }
+    S.sending = false; S.done = true; S.step = 'thanks';
+    save();
+    render(true);
+  } catch (err) {
+    S.sending = false;
+    S.sendError = 'Something went wrong sending your answers (' + (err instanceof TypeError ? 'connection problem' : err.message) + '). Please try again, or email us at ' + CONTACT_EMAIL + '.';
+    render(false);
+  }
+}
+
+app.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || b.disabled) return;
+  viaKeyboard = e.detail === 0;
+  if (b.dataset.f) return pick(b.dataset.f, b.dataset.v);
+  if (b.dataset.md) return pickMostLeast(b.dataset.md, b.dataset.v);
+  if (b.dataset.act === 'start') return start();
+  if (b.dataset.act === 'next') return next();
+  if (b.dataset.act === 'back') return back();
+});
+app.addEventListener('change', e => {
+  const el = e.target;
+  if (el.id === 'country') { S.a.country = el.value; S.a.cur = COUNTRY_CUR[el.value] || 'USD'; resetMessages(); save(); render(false); }
+  if (el.id === 'optin') {
+    S.a.optin = el.checked; resetMessages(); save(); render(false);
+    const em = document.getElementById('email');
+    if (em) em.focus();
+  }
+});
+app.addEventListener('input', e => {
+  const el = e.target;
+  if (el.id === 'dream') { S.a.c4 = el.value; save(); }
+  if (el.id === 'email') {
+    S.a.email = el.value.trim(); save();
+    const btn = app.querySelector('[data-act="next"]');
+    if (btn) btn.classList.toggle('dim', !!STEPS.c4.check());
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+  const tag = (e.target.tagName || '').toLowerCase();
+  if (tag === 'textarea' || tag === 'button' || tag === 'a' || tag === 'select' || (tag === 'input' && e.target.type === 'checkbox')) return;
+  if (S.step === 'intro' || S.step === 'thanks') return;
+  e.preventDefault();
+  next();
+});
+
+/* ---------------- Start up ---------------- */
+if (qs.get('reset') === '1') { try { sessionStorage.removeItem(KEY); } catch (e) {} }
+load();
+if (!S.mdSets) { const sh = shuffle(ATTRS.map(x => x[0])); S.mdSets = [sh.slice(0, 4), sh.slice(4, 8), sh.slice(8, 12)]; }
+if (!S.a3Order) S.a3Order = shuffle(UNLOCKS.filter(u => !u.pin).map(u => u.v)).concat(UNLOCKS.filter(u => u.pin).map(u => u.v));
+if (S.step === 'thanks' && !S.done) S.step = 'intro';
+if (S.step !== 'intro' && S.step !== 'thanks' && !STEPS[S.step]) S.step = 'intro';
+document.getElementById('toplogo').src = LOGO;
+document.getElementById('favicon').href = LOGO;
+document.getElementById('preview').hidden = !DRY;
+window.__c2t = {S, path, personality, buildPayload, lastPayload:null, version:SURVEY_VERSION, dry:DRY};
+save();
+render(false);
+})();
+</script>
+</body>
+</html>
