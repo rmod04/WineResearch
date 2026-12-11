@@ -41,6 +41,13 @@ const nextConfig = {
 
   async rewrites() {
     return [
+      // Guest survey (Experience sweet-spot study, Jan 2027). The page is a
+      // single self-contained file in public/survey.html; this gives it the
+      // short address corktotable.co/survey. Wave links add ?w=1, ?w=2, ?w=3.
+      {
+        source: '/survey',
+        destination: '/survey.html',
+      },
       // Pretty names, e.g. /visuals/palate-arc
       ...Object.entries(VISUALS).map(([slug, file]) => ({
         source: `/visuals/${slug}`,
