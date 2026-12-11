@@ -647,6 +647,10 @@ function personality() {
 // Every reply carries the same fields in the same order, so the export
 // lines up as one tidy table. "Not shown" = that route skipped the question.
 // "-" = shown but left blank (only possible on optional questions).
+// Field names use letters, digits and spaces only. Brackets in a name broke
+// Formspree's column widths and knocked the dashboard out of line from that
+// column on (Dec 2026); the website form dropped brackets, slashes and "&"
+// for the same reason (Aug 2026). Never rename a field once real replies exist.
 function device() {
   const w = Math.min(window.innerWidth || 9999, (window.screen && screen.width) || 9999);
   const touch = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
@@ -670,7 +674,7 @@ function buildPayload() {
   d['05 Personality'] = persona;
   d['06 Seconds taken'] = S.started ? String(Math.round((Date.now() - S.started) / 1000)) : BLANK;
   d['07 Device'] = device();
-  d['08 Submitted (UTC)'] = new Date().toISOString().replace('T', ' ').slice(0, 19);
+  d['08 Submitted UTC'] = new Date().toISOString().replace('T', ' ').slice(0, 19);
   d['09 Location'] = a.q3 === 'DEL' ? 'Delhi NCR' : india ? one('city') : (a.country || BLANK);
   d['10 Q1 Styles'] = many('q1');
   d['11 Q2 Confidence'] = one('q2');
@@ -696,7 +700,7 @@ function buildPayload() {
   d['32 B2 Formats'] = many('b2', has('b2'));
   d['33 B3 Price per person'] = one('b3p', has('b3'));
   d['34 B3 Would come in my city'] = one('b3c', has('b3') && india);
-  d['35 B0 Evenings (outside India)'] = many('b0', has('b0'));
+  d['35 B0 Evenings from abroad'] = many('b0', has('b0'));
   S.mdSets.forEach((set, r) => {
     const n = 40 + r * 3;
     d[n + ' C1 R' + (r + 1) + ' Shown'] = set.join(', ');
