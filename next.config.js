@@ -39,6 +39,15 @@ const nextConfig = {
     ],
   },
 
+  // Old pages taken out of the menu in 2026. Anyone with an old link is
+  // sent to the page that replaced it. Permanent, so search engines update too.
+  async redirects() {
+    return [
+      { source: '/my-world', destination: '/stories-and-trends', permanent: true },
+      { source: '/travel-planning', destination: '/wine-tourism', permanent: true },
+    ]
+  },
+
   async rewrites() {
     return [
       // Guest survey (Experience sweet-spot study, Jan 2027). The page is a

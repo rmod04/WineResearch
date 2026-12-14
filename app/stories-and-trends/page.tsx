@@ -60,6 +60,7 @@ export default function StoriesAndTrendsPage() {
                       src={article.thumbnail}
                       alt={article.thumbnailAlt}
                       fill
+                      sizes="(min-width: 768px) 400px, 100vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>

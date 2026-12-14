@@ -95,8 +95,6 @@ app/
   stories-and-trends/page.tsx
   partners/bhutan-wine-company/page.tsx
   partners/bischofliche-weinguter-trier/page.tsx
-  my-world/page.tsx         LEGACY — unlinked (keep as silent redirect)
-  travel-planning/page.tsx  LEGACY — unlinked
 components/
   Navigation.tsx · Footer.tsx · ContactForm.tsx · Questionnaire.tsx (LEGACY, unused)
 content/  site.ts · about.ts · partners.ts · experiences.ts
@@ -132,7 +130,7 @@ Wordmark "Cork To Table" → `/`, then: **Wine Tourism | Tasting Experiences | S
 - Add `substackUrl` in `content/site.ts` (auto-activates Substack links in footer, Stories & Trends, About).
 - Set `comingSoon: false` per partner in `content/partners.ts` when bookable.
 - Replace the Unsplash About-hero background (`app/about/page.tsx` ~line 17) with a real photo.
-- Remove or keep-as-redirect legacy `app/my-world/` and `app/travel-planning/`.
+- ✅ Legacy `/my-world` and `/travel-planning` removed (Dec 2026); permanent redirects to `/stories-and-trends` and `/wine-tourism` live in `next.config.js`.
 - Swap the nav wordmark for a logo PNG if Rohan provides the C2T stamp.
 
 🟢 Nice to have:

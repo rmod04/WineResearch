@@ -93,6 +93,7 @@ export default function HomePage() {
                   src={tile.image}
                   alt={tile.headline}
                   fill
+                  sizes="(min-width: 768px) 33vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-40"
                 />
                 {/* Stronger scrim on mobile, where the text block is taller
