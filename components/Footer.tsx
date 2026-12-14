@@ -17,6 +17,7 @@ export default function Footer() {
                 src="/images/logo-cream.png"
                 alt="Cork To Table"
                 fill
+                sizes="128px"
                 className="object-contain"
               />
             </div>

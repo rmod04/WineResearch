@@ -117,6 +117,7 @@ export default function TastingExperiencesPage() {
                 src="/images/photo-private-dinner.jpg"
                 alt="A private home dinner with wine pairing"
                 fill
+                sizes="(min-width: 768px) 50vw, 100vw"
                 className="object-cover"
               />
             </div>

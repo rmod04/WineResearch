@@ -58,6 +58,7 @@ export default function Navigation() {
                 src="/images/logo-transparent.png"
                 alt="Cork To Table"
                 fill
+                sizes="56px"
                 className="object-contain"
               />
             </div>

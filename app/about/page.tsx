@@ -62,6 +62,7 @@ export default function AboutPage() {
                   src="/images/headshot.jpg"
                   alt="Rohan Modwel — Cork To Table"
                   fill
+                  sizes="176px"
                   className="object-cover"
                   style={{ objectPosition: '40% 20%' }}
                 />
