@@ -109,7 +109,7 @@ export default function SpainTravelDiariesPage() {
               Carrying on north from Ribera del Duero to the Rioja region, we halted for the night in Logroño, the capital of La Rioja. This is a city where wine is ingrained in the local culture and is not just a mere tourist attraction. Calle Laurel is a 300-metre-long pedestrian street lined with tapas bars, each specialising in a single dish, from classic cooked prawns, octopus, mushrooms, foie gras, chorizo, pork shoulder and patatas bravas (spicy fried potatoes). We tried the speciality with the house speciality glass of Crianza, then moved on to the next bar – just like the locals.
             </p>
             <figure className="max-w-sm mx-auto my-10">
-              <Image src="/images/spain/rioja-vineyard-gate.jpg" alt="A wooden gate opening onto vineyards in Rioja" width={425} height={663} sizes="(min-width: 640px) 384px, 100vw" className="w-full h-auto" />
+              <Image src="/images/spain/rioja-vineyard-gate.jpg" alt="A wooden gate opening onto vineyards in Rioja" width={425} height={564} sizes="(min-width: 640px) 384px, 100vw" className="w-full h-auto" />
             </figure>
             <p>
               Haro, in the sub-region of Rioja Alta, is the historic heart of Rioja wine, and home to the Barrio de la Estación – a neighbourhood where several of Rioja’s most celebrated bodegas sit side by side near the Ebro River. Our visits to a few will be discussed in another piece.
@@ -122,7 +122,7 @@ export default function SpainTravelDiariesPage() {
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-10 items-start">
               <figure>
-                <Image src="/images/spain/laguardia-cellar.jpg" alt="Barrels lining a stone tunnel cellar beneath Laguardia" width={425} height={564} sizes="(min-width: 640px) 336px, 100vw" className="w-full h-auto" />
+                <Image src="/images/spain/laguardia-cellar.jpg" alt="Barrels lining a stone tunnel cellar beneath Laguardia" width={425} height={663} sizes="(min-width: 640px) 336px, 100vw" className="w-full h-auto" />
               </figure>
               <figure>
                 <Image src="/images/spain/eguren-ugarte.jpg" alt="The Eguren Ugarte hotel and winery below the Sierra de Cantabria" width={426} height={468} sizes="(min-width: 640px) 336px, 100vw" className="w-full h-auto" />
