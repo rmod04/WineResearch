@@ -35,13 +35,13 @@ export default function SpainTravelDiariesPage() {
       </section>
 
       {/* ── Featured image ───────────────────────────────────────── */}
-      <div className="relative h-[50vh] min-h-[320px]">
+      <div className="relative h-[65vh] min-h-[360px]">
         <Image
           src="/images/spain/emilio-moro-toast.jpg"
           alt="Two glasses of Emilio Moro white wine raised in a toast above the vineyard rows"
           fill
           sizes="100vw"
-          className="object-cover object-[center_15%]"
+          className="object-cover object-[center_30%]"
           priority
         />
       </div>
