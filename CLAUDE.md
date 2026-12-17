@@ -122,7 +122,7 @@ Wordmark "Cork To Table" → `/`, then: **Wine Tourism | Tasting Experiences | S
 - ✅ **Connect the repo to a host — DONE (Aug 2026).** Netlify, production branch = `main`, custom domain attached and DNS verified.
 - ✅ **Delete the redundant `Website` branch — DONE (Aug 2026).** Confirmed gone from GitHub; only `main` and `claude/wine-substack-data-setup-H9HVg` remain.
 
-🗓️ **October 2026 — restore the Spain article.** Pulled from the site Aug 2026 because *Liquid Magazine* (India) is running it in their October issue and asked for it to come down until then. Rohan confirmed it can go back up afterwards with a "first published" credit. To restore: remove `hidden: true` from the `spain-wine-travel-diaries` entry in `content/articles.ts`, rename `app/stories-and-trends/_spain-wine-travel-diaries` back to `spain-wine-travel-diaries`, and add the credit line, following the pattern already used on `app/stories-and-trends/wine-paris-2026/page.tsx` (italic line under the date in the burgundy header, publication name as a gold external link). Nothing was deleted.
+✅ **Spain article restored (Dec 2026).** Back at `/stories-and-trends/spain-wine-travel-diaries`, retitled "Spanish Wine: From Duero to Ebro" with the text exactly as printed in *Liquid* magazine, Volume 5, Issue 3 (Q3 2026), and an italic "first published" note in the header.
 
 🟡 Soon after launch:
 - **Set the Authorized Domain on both Formspree forms** to `corktotable.co`. Until then submissions carry no trusted referrer and Formshield tends to file them as spam. Fixes the spam-folder problem seen during local testing.

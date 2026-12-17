@@ -60,22 +60,16 @@ export const articles: Article[] = [
   },
   {
     slug: 'spain-wine-travel-diaries',
-    title: 'Wine Travel Diaries: Spain',
-    subtitle: 'From the Duero to the Ebro',
+    title: 'Spanish Wine',
+    subtitle: 'From Duero to Ebro',
     dateLabel: 'April 2026',
     category: 'Travel',
     excerpt:
-      'Driving out of Madrid, the flat plains of the Meseta eventually give way to river valleys and vine-covered slopes. Three wineries, one grape variety, three completely different stories about soil, altitude, and commitment.',
+      'Two rivers form the backbone of Spanish wine. Between them, they water some of Spain’s most celebrated vineyards. First published in Liquid magazine, Volume 5, Issue 3 (Q3 2026).',
     thumbnail: '/images/photo-spain-hero.jpg',
     thumbnailAlt: 'Vineyards along a Spanish river valley',
-    // HIDDEN Aug 2026: Liquid Magazine (India) is publishing this piece
-    // in October 2026 and asked for it to come off the site until then.
-    // TO RESTORE after their issue is out:
-    //   1. delete this `hidden: true` line
-    //   2. rename app/stories-and-trends/_spain-wine-travel-diaries
-    //      back to spain-wine-travel-diaries (drop the underscore)
-    //   3. add a "First published in Liquid Magazine, October 2026" credit
-    hidden: true,
+    // Restored Dec 2026 after Liquid magazine (Vol 5, Issue 3, Q3 2026)
+    // published it. Page text matches the printed version.
   },
   {
     slug: 'wine-paris-2026',
