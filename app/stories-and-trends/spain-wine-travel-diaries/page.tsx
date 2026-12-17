@@ -41,7 +41,7 @@ export default function SpainTravelDiariesPage() {
           alt="Two glasses of Emilio Moro white wine raised in a toast above the vineyard rows"
           fill
           sizes="100vw"
-          className="object-cover"
+          className="object-cover object-[center_15%]"
           priority
         />
       </div>
