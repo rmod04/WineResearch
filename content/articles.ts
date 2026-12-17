@@ -20,6 +20,19 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: 'spain-wine-travel-diaries',
+    title: 'From Duero to Ebro',
+    subtitle: 'A journey through Spain’s most celebrated wine regions',
+    dateLabel: 'December 2026',
+    category: 'Travel',
+    excerpt:
+      'Two rivers form the backbone of Spanish wine. Between them, they water some of Spain’s most celebrated vineyards. First published in Liquid magazine, Volume 5, Issue 3 (Q3 2026).',
+    thumbnail: '/images/spain/duero-valley.jpg',
+    thumbnailAlt: 'Terraced vineyards along a bend of the Duero river',
+    // Restored Dec 2026 after Liquid magazine (Vol 5, Issue 3, Q3 2026)
+    // published it. Page text matches the printed version.
+  },
+  {
     slug: 'reading-between-the-labels',
     title: 'Reading Between the Labels',
     subtitle: 'What the Burgundy name adds to the price of a Pinot Noir, tested against other regions',
@@ -57,19 +70,6 @@ export const articles: Article[] = [
     thumbnailAlt: 'Wine consumption data and research visualisations',
     isSubstack: true,
     substackUrl: 'https://corktotable.substack.com/p/every-wine-has-its-moment',
-  },
-  {
-    slug: 'spain-wine-travel-diaries',
-    title: 'Spanish Wine',
-    subtitle: 'From Duero to Ebro',
-    dateLabel: 'April 2026',
-    category: 'Travel',
-    excerpt:
-      'Two rivers form the backbone of Spanish wine. Between them, they water some of Spain’s most celebrated vineyards. First published in Liquid magazine, Volume 5, Issue 3 (Q3 2026).',
-    thumbnail: '/images/photo-spain-hero.jpg',
-    thumbnailAlt: 'Vineyards along a Spanish river valley',
-    // Restored Dec 2026 after Liquid magazine (Vol 5, Issue 3, Q3 2026)
-    // published it. Page text matches the printed version.
   },
   {
     slug: 'wine-paris-2026',
