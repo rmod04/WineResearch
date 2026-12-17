@@ -34,21 +34,17 @@ export default function SpainTravelDiariesPage() {
         </div>
       </section>
 
-      {/* ── Featured image (from the Liquid layout, 847px source) ─────
-           Kept to a contained width rather than full-bleed: the source
-           is too small to stay sharp across a wide desktop screen. */}
-      <section className="bg-cream pt-12 px-6">
-        <div className="relative max-w-4xl mx-auto aspect-[16/9]">
-          <Image
-            src="/images/spain/duero-valley.jpg"
-            alt="Terraced vineyards along a bend of the Duero river"
-            fill
-            sizes="(min-width: 896px) 896px, 100vw"
-            className="object-cover"
-            priority
-          />
-        </div>
-      </section>
+      {/* ── Featured image ───────────────────────────────────────── */}
+      <div className="relative h-[50vh] min-h-[320px]">
+        <Image
+          src="/images/spain/emilio-moro-toast.jpg"
+          alt="Two glasses of Emilio Moro white wine raised in a toast above the vineyard rows"
+          fill
+          sizes="100vw"
+          className="object-cover"
+          priority
+        />
+      </div>
 
       {/* ── Body: text as published in Liquid, Vol 5 Issue 3, pp 24-27 ── */}
       <section className="bg-cream py-16 px-6">
@@ -63,6 +59,9 @@ export default function SpainTravelDiariesPage() {
             <p>
               As in any great wine region, the story behind the glass proved just as important as the aromas and flavours themselves. Our experience is captured.
             </p>
+            <figure className="w-full my-10">
+              <Image src="/images/spain/duero-valley.jpg" alt="Terraced vineyards along a bend of the Duero river" width={847} height={830} sizes="(min-width: 720px) 672px, 100vw" className="w-full h-auto" />
+            </figure>
 
             <h2 className="font-cormorant text-2xl md:text-3xl font-light text-burgundy pt-4">
               DO Ribera del Duero
@@ -81,12 +80,15 @@ export default function SpainTravelDiariesPage() {
             <p>
               <strong className="font-semibold text-burgundy">Bodegas Emilio Moro:</strong> Our first stop. It sits in Pesquera de Duero at an elevation of 700 metres, overlooking the Duero river. The Moro family has farmed its estate vineyards, at altitudes of roughly 730 to 915 metres, for generations.
             </p>
-            <figure className="max-w-sm mx-auto my-10">
-              <Image src="/images/spain/emilio-moro.jpg" alt="The Bodegas Emilio Moro sign among young vines in Pesquera de Duero" width={426} height={531} sizes="(min-width: 640px) 384px, 100vw" className="w-full h-auto" />
+            <figure className="max-w-md mx-auto my-10">
+              <Image src="/images/spain/emilio-moro-sign.jpg" alt="The Bodegas Emilio Moro sign behind a row of vines" width={1200} height={1200} sizes="(min-width: 640px) 448px, 100vw" className="w-full h-auto" />
             </figure>
             <p>
               Our tour began in the vineyard, where we walked the land, immersed in the history of the winery and the family’s origins. After learning about the subtle differences in terroir and altitude, we continued into the winemaking area and ageing cellar. We tasted several wines – some are highlighted.
             </p>
+            <figure className="w-full my-10">
+              <Image src="/images/spain/emilio-moro-bottle.jpg" alt="A bottle of Emilio Moro 2021 on a bed of river stones beside a glass of red wine" width={2560} height={1709} sizes="(min-width: 720px) 672px, 100vw" className="w-full h-auto" />
+            </figure>
             <p>
               <em>La Revelía</em> is made from Godello grapes in Bierzo – this is a wine that surprised us. Citrusy and mineral on the nose, then creamy and generous on the palate, with peach, apricot, white flowers and a long, fresh finish. It’s the kind of bottle you open and end up talking about all evening.
             </p>

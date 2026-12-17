@@ -27,8 +27,8 @@ export const articles: Article[] = [
     category: 'Travel',
     excerpt:
       'Two rivers form the backbone of Spanish wine. Between them, they water some of Spain’s most celebrated vineyards. First published in Liquid magazine, Volume 5, Issue 3 (Q3 2026).',
-    thumbnail: '/images/spain/duero-valley.jpg',
-    thumbnailAlt: 'Terraced vineyards along a bend of the Duero river',
+    thumbnail: '/images/spain/emilio-moro-toast.jpg',
+    thumbnailAlt: 'Two glasses of white wine raised in a toast above a vineyard',
     // Restored Dec 2026 after Liquid magazine (Vol 5, Issue 3, Q3 2026)
     // published it. Page text matches the printed version.
   },
