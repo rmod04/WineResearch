@@ -142,7 +142,7 @@ export default function SpainTravelDiariesPage() {
               As our journey through Rioja ended, there was the chance to venture further north into the Basque Country and towards the gastronomic city of San Sebastián. It was also a moment to reflect. One of the main takeaways from visiting these renowned wine regions of Spain was the sheer breadth of styles, even within a single grape variety. In one trip, we found multiple expressions of Tempranillo, each with its own story of soil, altitude, history and commitment. Each label tells a story that no tasting note can fully capture, giving it a distinctive, intangible character: an identity.
             </p>
             <figure className="w-full my-10">
-              <Image src="/images/spain/ebro-river.jpg" alt="A bend of the Ebro river curving past vineyards in Rioja" width={847} height={540} sizes="(min-width: 640px) 384px, 100vw" className="w-full h-auto" />
+              <Image src="/images/spain/ebro-river.jpg" alt="A bend of the Ebro river curving past vineyards in Rioja" width={847} height={540} sizes="(min-width: 720px) 672px, 100vw" className="w-full h-auto" />
             </figure>
           </div>
         </div>
