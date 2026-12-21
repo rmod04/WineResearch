@@ -25,6 +25,9 @@ const VISUALS = {
   // Short 01 — The Burgundy Name Premium
   'name-premium': 'visual_name_premium',
   'price-ladder': 'visual_price_ladder',
+
+  // Short 02: The unfinished bottle
+  'holiday-search-relay': 'visual_holiday_search_relay',
 }
 
 const VISUALS_HOST = 'https://rmod04.github.io/WineResearch'
