@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The season runs as a relay · Cork To Table</title>
+  <style>
+    @import url('fonts.css');
+    :root {
+      --burgundy:#5C1A2E; --cream:#F5ECD7; --cream-dark:#EAD9BE; --gold:#B8973A;
+      --rose:#C27A8A; --charcoal:#2C2C2C; --mid:#7A5A64; --light:#B09090; --bg:#FAF6EF;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Montserrat',sans-serif; background:var(--bg); display:flex; justify-content:center; padding:28px 12px; }
+    .container { width:100%; max-width:760px; background:var(--bg); }
+    .header { background:var(--burgundy); padding:28px 36px 24px; }
+    .title { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:400; color:var(--cream); line-height:1.2; }
+    .subtitle { font-size:11px; color:rgba(245,236,215,0.6); line-height:1.6; margin-top:6px; }
+    .stats-strip { background:var(--charcoal); display:flex; padding:14px 36px; }
+    .strip-stat { flex:1; display:flex; flex-direction:column; gap:3px; border-right:1px solid rgba(255,255,255,0.08); padding-right:14px; margin-right:14px; }
+    .strip-stat:last-child { border-right:none; padding-right:0; margin-right:0; }
+    .strip-num { font-family:'Cormorant Garamond',serif; font-size:19px; font-weight:600; color:var(--gold); line-height:1.05; }
+    .strip-label { font-size:9px; font-weight:500; color:rgba(255,255,255,0.45); line-height:1.4; }
+    .main { padding:24px 36px 24px; }
+    .controls { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px; }
+    .controls button { font-family:'Montserrat',sans-serif; font-size:9.5px; font-weight:500; color:var(--mid);
+      background:var(--cream); border:1px solid var(--cream-dark); padding:6px 10px; cursor:pointer; }
+    .controls button.active { background:var(--burgundy); color:var(--cream); border-color:var(--burgundy); }
+    .grid { display:grid; grid-template-columns:150px repeat(8, 1fr); column-gap:4px; row-gap:6px; align-items:stretch; }
+    .colhead { font-size:8.5px; font-weight:600; color:var(--mid); text-align:center; line-height:1.3; padding-bottom:4px; align-self:end; }
+    .colhead.key { color:var(--burgundy); }
+    .colhead .d { display:block; font-weight:400; color:var(--light); font-size:8px; }
+    .rowlab { font-family:'Cormorant Garamond',serif; font-size:14px; font-weight:600; color:var(--burgundy); line-height:1.15;
+      display:flex; align-items:center; padding-right:8px; }
+    .cell { height:40px; display:flex; align-items:center; justify-content:center; font-size:9.5px; font-weight:500;
+      position:relative; border:2px solid transparent; }
+    .cell.peak { border-color:var(--gold); font-weight:700; }
+    .cell.keycol::before { content:''; position:absolute; inset:-5px -3px; border-left:1px dashed rgba(92,26,46,0.35); border-right:1px dashed rgba(92,26,46,0.35); pointer-events:none; }
+    .legend { display:flex; align-items:center; gap:10px; margin-top:18px; font-size:9px; color:var(--mid); }
+    .ramp { width:160px; height:10px; background:linear-gradient(90deg,#F5ECD7,#5C1A2E); }
+    .peakkey { width:14px; height:10px; border:2px solid var(--gold); background:#5C1A2E; }
+    .caption { font-size:9px; color:var(--light); font-style:italic; line-height:1.45; margin-top:14px; }
+    .tip { position:fixed; pointer-events:none; background:var(--charcoal); color:var(--cream); font-size:10px; line-height:1.45;
+      padding:7px 10px; display:none; z-index:10; max-width:240px; }
+    .footer { border-top:1px solid var(--cream-dark); margin-top:20px; padding-top:12px; font-size:9.5px; color:var(--light); font-style:italic; line-height:1.5; }
+    @media (max-width:540px) {
+      .header,.stats-strip,.main { padding-left:16px; padding-right:16px; }
+      .stats-strip { flex-wrap:wrap; gap:10px; }
+      .strip-stat { flex:1 1 40%; border-right:none; padding-right:0; margin-right:0; }
+      .grid { grid-template-columns:92px repeat(8,1fr); column-gap:2px; }
+      .rowlab { font-size:11.5px; }
+      .cell { height:34px; font-size:8px; }
+      .colhead { font-size:7px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="title">The season runs as a relay</div>
+    <div class="subtitle">Worldwide search interest in the weeks around Christmas. Each term is scaled to its own busiest week.</div>
+  </div>
+  <div class="stats-strip">
+    <div class="strip-stat"><span class="strip-num">3 weeks before</span><span class="strip-label">“wine stopper” searches top out</span></div>
+    <div class="strip-stat"><span class="strip-num">The week before</span><span class="strip-label">“mulled wine” peaks</span></div>
+    <div class="strip-stat"><span class="strip-num">Christmas week</span><span class="strip-label">“champagne” peaks</span></div>
+    <div class="strip-stat"><span class="strip-num">New Year week</span><span class="strip-label">“leftover wine” peaks, and “how long does wine last” holds its high</span></div>
+  </div>
+  <div class="main">
+    <div class="controls" id="controls"></div>
+    <div class="grid" id="grid"></div>
+    <div class="legend"><span>Each term's quietest week</span><span class="ramp"></span><span>its busiest week (100)</span>
+      <span class="peakkey"></span><span>peak</span></div>
+    <div class="caption" id="caption"></div>
+    <div class="footer">Source: Search interest data obtained from Google Trends, worldwide, holiday seasons 2022/23 to 2025/26.</div>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const DATA = {"average": {"label": "Four-season average", "weeks": null, "values": {"wine stopper": [85, 100, 99, 97, 90, 71, 48, 49], "mulled wine": [50, 64, 73, 100, 92, 25, 11, 8], "champagne": [57, 58, 64, 81, 100, 91, 47, 44], "how long does wine last after opening": [75, 67, 64, 74, 100, 100, 68, 76], "leftover wine": [59, 43, 53, 52, 96, 100, 54, 52]}}, "2022": {"label": "2022/23 season", "weeks": ["2022-11-27", "2022-12-04", "2022-12-11", "2022-12-18", "2022-12-25", "2023-01-01", "2023-01-08", "2023-01-15"], "values": {"wine stopper": [83, 100, 94, 89, 91, 60, 46, 46], "mulled wine": [38, 54, 66, 100, 47, 11, 8, 5], "champagne": [42, 48, 58, 81, 100, 61, 42, 40], "how long does wine last after opening": [64, 80, 71, 80, 98, 80, 100, 78], "leftover wine": [67, 57, 30, 61, 100, 81, 52, 35]}}, "2023": {"label": "2023/24 season", "weeks": ["2023-11-26", "2023-12-03", "2023-12-10", "2023-12-17", "2023-12-24", "2023-12-31", "2024-01-07", "2024-01-14"], "values": {"wine stopper": [73, 95, 100, 89, 70, 57, 43, 43], "mulled wine": [55, 64, 68, 100, 77, 21, 10, 10], "champagne": [54, 58, 63, 84, 100, 91, 46, 43], "how long does wine last after opening": [74, 67, 82, 79, 100, 95, 61, 96], "leftover wine": [75, 41, 43, 53, 100, 84, 57, 69]}}, "2024": {"label": "2024/25 season", "weeks": ["2024-11-24", "2024-12-01", "2024-12-08", "2024-12-15", "2024-12-22", "2024-12-29", "2025-01-05", "2025-01-12"], "values": {"wine stopper": [84, 92, 97, 100, 92, 74, 50, 45], "mulled wine": [44, 51, 62, 80, 100, 28, 11, 6], "champagne": [55, 54, 62, 78, 96, 100, 47, 45], "how long does wine last after opening": [67, 56, 44, 70, 100, 97, 54, 62], "leftover wine": [47, 42, 66, 39, 97, 100, 64, 54]}}, "2025": {"label": "2025/26 season", "weeks": ["2025-11-23", "2025-11-30", "2025-12-07", "2025-12-14", "2025-12-21", "2025-12-28", "2026-01-04", "2026-01-11"], "values": {"wine stopper": [87, 100, 92, 97, 92, 82, 46, 56], "mulled wine": [40, 55, 58, 69, 100, 31, 11, 7], "champagne": [66, 61, 61, 70, 89, 100, 45, 43], "how long does wine last after opening": [76, 59, 57, 59, 83, 100, 54, 64], "leftover wine": [44, 29, 53, 44, 74, 100, 37, 43]}}};
+const TERMS = [
+  ['wine stopper','“Wine stopper”'],
+  ['mulled wine','“Mulled wine”'],
+  ['champagne','“Champagne”'],
+  ['how long does wine last after opening','“How long does wine last after opening”'],
+  ['leftover wine','“Leftover wine”']
+];
+const COLS = ['4 weeks before','3 weeks before','2 weeks before','The week before','Christmas week','New Year week','2 weeks after','3 weeks after'];
+const ORDER = ['average','2022','2023','2024','2025'];
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmt(iso){ const [y,m,d]=iso.split('-').map(Number); return d+' '+MON[m-1]; }
+function fmtRange(iso){ const t=new Date(iso+'T00:00:00Z'); const e=new Date(t.getTime()+6*864e5);
+  return fmt(iso)+' to '+e.getUTCDate()+' '+MON[e.getUTCMonth()]+' '+e.getUTCFullYear(); }
+function mix(v,lo,hi){ const a=[245,236,215], b=[92,26,46], t=hi>lo?Math.max(0,Math.min(1,(v-lo)/(hi-lo))):1;
+  return 'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(',')+')'; }
+let current='average';
+function render(key){
+  current=key; const set=DATA[key];
+  document.querySelector('.stats-strip').style.display = key==='average' ? 'flex' : 'none';
+  document.querySelectorAll('#controls button').forEach(b=>b.classList.toggle('active',b.dataset.k===key));
+  const g=document.getElementById('grid'); g.innerHTML='';
+  g.appendChild(Object.assign(document.createElement('div'),{className:'colhead'}));
+  COLS.forEach((c,i)=>{ const h=document.createElement('div'); h.className='colhead'+(i===4||i===5?' key':'');
+    h.innerHTML=c+(set.weeks?'<span class="d">'+fmt(set.weeks[i])+'</span>':''); g.appendChild(h); });
+  TERMS.forEach(([k,lab])=>{
+    const r=document.createElement('div'); r.className='rowlab'; r.textContent=lab; g.appendChild(r);
+    const vals=set.values[k]; const mx=Math.max(...vals); const mn=Math.min(...vals);
+    vals.forEach((v,i)=>{ const c=document.createElement('div');
+      c.className='cell'+(v===mx?' peak':'')+(i===4||i===5?' keycol':'');
+      const tt=(v-mn)/((mx-mn)||1); c.style.background=mix(v,mn,mx); c.style.color=tt>=0.5?'#F5ECD7':'#5C1A2E'; c.textContent=v;
+      c.addEventListener('mousemove',e=>{ const t=document.getElementById('tip'); t.style.display='block';
+        t.style.left=(e.clientX+12)+'px'; t.style.top=(e.clientY+12)+'px';
+        t.innerHTML='<b>'+lab+'</b><br>'+COLS[i]+(set.weeks?', '+fmtRange(set.weeks[i]):', '+set.label.toLowerCase())+'<br>Index: '+v+(v===mx?' (busiest week)':''); });
+      c.addEventListener('mouseleave',()=>{document.getElementById('tip').style.display='none';});
+      g.appendChild(c); });
+  });
+  document.getElementById('caption').textContent = key==='average'
+    ? 'Weeks start on Sunday.'
+    : 'Weeks start on Sunday; dates show the first day of each week.';
+}
+const ctl=document.getElementById('controls');
+ORDER.forEach(k=>{ const b=document.createElement('button'); b.dataset.k=k; b.textContent=DATA[k].label; b.onclick=()=>render(k); ctl.appendChild(b); });
+render('average');
+</script>
+
+<!-- ── Auto-height reporter ──────────────────────────────────────────
+     Tells the parent page how tall this visual actually is, so the
+     embedding iframe can size itself exactly to the content. -->
+<script>
+(function () {
+  if (window.parent === window) return;
+  var last = 0;
+
+  function measure() {
+    return Math.ceil(Math.max(
+      document.body.scrollHeight,
+      document.documentElement.scrollHeight,
+      document.body.offsetHeight,
+      document.documentElement.offsetHeight
+    ));
+  }
+
+  function report(force) {
+    var h = measure();
+    if (!h) return;
+    if (!force && Math.abs(h - last) <= 2) return;
+    last = h;
+    window.parent.postMessage({ type: 'c2t-visual-height', height: h }, '*');
+  }
+
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'c2t-request-height') report(true);
+  });
+
+  window.addEventListener('load', function () { report(true); });
+  window.addEventListener('pageshow', function () { report(true); });
+  window.addEventListener('resize', function () { report(false); });
+  document.addEventListener('DOMContentLoaded', function () { report(true); });
+  if (window.ResizeObserver) new ResizeObserver(function () { report(false); }).observe(document.body);
+  [100, 400, 900, 1600, 2600].forEach(function (t) { setTimeout(function () { report(true); }, t); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { report(true); });
+})();
+</script>
+
+</body>
+</html>
