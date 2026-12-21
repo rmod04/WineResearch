@@ -28,6 +28,7 @@ const VISUALS = {
 
   // Short 02: The unfinished bottle
   'holiday-search-relay': 'visual_holiday_search_relay',
+  'fridge-life': 'visual_fridge_life',
 }
 
 const VISUALS_HOST = 'https://rmod04.github.io/WineResearch'
