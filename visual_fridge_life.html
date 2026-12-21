@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How long an opened bottle keeps · Cork To Table</title>
+  <style>
+    @import url('fonts.css');
+    :root {
+      --burgundy:#5C1A2E; --cream:#F5ECD7; --cream-dark:#EAD9BE; --gold:#B8973A;
+      --rose:#C27A8A; --charcoal:#2C2C2C; --mid:#7A5A64; --light:#B09090; --bg:#FAF6EF;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Montserrat',sans-serif; background:var(--bg); display:flex; justify-content:center; padding:28px 12px; color:var(--charcoal); }
+    .container { width:100%; max-width:760px; background:var(--bg); }
+    .header { background:var(--burgundy); padding:28px 36px 24px; }
+    .title { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:400; color:var(--cream); line-height:1.2; }
+    .subtitle { font-size:11px; color:rgba(245,236,215,0.6); line-height:1.6; margin-top:6px; }
+    .picker { background:var(--charcoal); padding:14px 36px 16px; color:var(--cream); }
+    .picker-row { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+    .picker label { font-size:9px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,0.5); }
+    .opened { font-family:'Cormorant Garamond',serif; font-size:21px; font-weight:600; color:var(--gold); min-width:170px; }
+    input[type=range] { flex:1; min-width:160px; accent-color:#B8973A; }
+    .quick { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+    .quick button { font-family:'Montserrat',sans-serif; font-size:9px; font-weight:500; color:var(--cream); background:transparent;
+      border:1px solid rgba(245,236,215,0.3); padding:5px 9px; cursor:pointer; }
+    .quick button.active { background:var(--gold); border-color:var(--gold); color:var(--charcoal); }
+    .main { padding:20px 36px 24px; }
+    svg text { font-family:'Montserrat',sans-serif; }
+    .row { cursor:pointer; }
+    .row:hover .hit { fill:rgba(234,217,190,0.35); }
+    .row.sel .hit { fill:rgba(234,217,190,0.6); }
+    .detail { background:var(--cream); border-left:3px solid var(--burgundy); padding:16px 18px; margin-top:14px; }
+    .detail h3 { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:600; color:var(--burgundy); }
+    .verdict { font-size:11px; line-height:1.6; margin-top:6px; }
+    .verdict b { color:var(--burgundy); }
+    .srcs { margin-top:10px; font-size:10px; line-height:1.55; color:var(--mid); }
+    .srcs div { padding:3px 0; border-top:1px solid var(--cream-dark); }
+    .srcs span { font-weight:600; color:var(--charcoal); }
+    .hint { font-size:9.5px; color:var(--mid); margin-bottom:8px; }
+    .legend { display:flex; align-items:center; gap:8px 16px; margin-top:14px; font-size:9px; color:var(--mid); flex-wrap:wrap; }
+    .sw { display:inline-block; width:22px; height:9px; vertical-align:middle; margin-right:6px; }
+    .caption { font-size:9px; color:var(--light); font-style:italic; line-height:1.5; margin-top:12px; }
+    .footer { border-top:1px solid var(--cream-dark); margin-top:18px; padding-top:12px; font-size:9.5px; color:var(--light); font-style:italic; line-height:1.5; }
+    @media (max-width:540px) {
+      .header,.picker,.main { padding-left:16px; padding-right:16px; }
+      .title { font-size:23px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="title">How long an opened bottle keeps</div>
+    <div class="subtitle">Pick the day you opened it. Every bottle resealed and kept in the fridge; tap a row to see what each source says.</div>
+  </div>
+  <div class="picker">
+    <div class="picker-row">
+      <label for="day">Opened on</label>
+      <span class="opened" id="openedLabel"></span>
+      <input type="range" id="day" min="0" max="29" step="1" value="11" aria-label="Day the bottle was opened">
+    </div>
+    <div class="quick" id="quick"></div>
+  </div>
+  <div class="main">
+    <div class="hint">Solid: the cautious figure most sources share. Pale: the longest any trusted source gives.</div>
+    <svg id="chart" width="100%" role="img" aria-label="Bars showing how long each wine style keeps in the fridge after opening"></svg>
+    <div class="legend">
+      <span><i class="sw" style="background:#5C1A2E"></i>the cautious figure most sources share</span>
+      <span><i class="sw" style="background:rgba(194,122,138,0.42)"></i>the longest any trusted source gives</span>
+      <span><i class="sw" style="border-left:1.5px dashed #5C1A2E;width:2px;height:12px"></i>Blue Monday, 18 January</span>
+    </div>
+    <div class="detail" id="detail"></div>
+    <div class="caption">Sources disagree, most of all on whites and Port, so the cautious figure and the longest figure often come from different sources. Opened bottles of the same style vary with how full the bottle is, the closure and the wine itself.</div>
+    <div class="footer">Sources: Storage guidance obtained from Wine Folly, Decanter, WSET, the Port and Douro Wines Institute, the Sherry Regulatory Council, Laithwaites and Vinography, 2020 to 2026.</div>
+  </div>
+</div>
+<script>
+const D = {"groups": [{"name": "Still and sparkling", "styles": [{"id": "sparkling", "label": "Sparkling", "short": "Sparkling", "safe": 3, "max": 5, "closure": "a sparkling-wine stopper", "sources": [["Wine Folly", "1 to 3 days in the fridge with a sparkling wine stopper"], ["Laithwaites", "one or two days in the fridge"], ["WSET", "a Champagne stopper can keep the bubbles going for up to five days"], ["Vinography", "a week or more with a proper stopper (writer's own experience)"]]}, {"id": "lightwhite", "label": "Light white and rosé", "short": "Light white, rosé", "safe": 3, "max": 7, "closure": "its cork or screwcap", "sources": [["Decanter", "two to three days in the fridge"], ["Laithwaites", "whites up to 3 days in the fridge; rosé about 3"], ["WSET", "re-corked in the fridge, up to five days"], ["Wine Folly", "5 to 7 days in the fridge with a cork"]]}, {"id": "fullwhite", "label": "Full-bodied white", "short": "Full-bodied white", "safe": 5, "max": 7, "closure": "its cork or screwcap", "sources": [["Wine Folly", "3 to 5 days in the fridge with a cork"], ["Laithwaites", "around 3 to 5 days"], ["WSET", "re-corked in the fridge, up to five days"], ["Vinography", "most whites, up to a week or more in the fridge"]]}, {"id": "red", "label": "Red", "short": "Red", "safe": 5, "max": 7, "closure": "its cork or screwcap", "sources": [["Wine Folly", "3 to 5 days, cool and dark, with a cork"], ["Decanter", "three to five days (from a 2017 Laithwaites study)"], ["WSET", "re-corked in the fridge, up to five days"], ["Laithwaites", "light reds such as Pinot Noir, three days at most"], ["Vinography", "reds with higher acidity, 4 to 7 days"]]}, {"id": "sweet", "label": "Sweet white (dessert wine)", "short": "Sweet white", "safe": 7, "max": 28, "closure": "its cork", "sources": [["Wine Folly", "sweet whites 5 to 7 days in the fridge"], ["Decanter", "sweet wines last well in the fridge, more than a week"], ["Laithwaites", "dessert wines typically up to 28 days"]]}]}, {"name": "Port", "styles": [{"id": "vintage", "label": "Vintage Port", "short": "Vintage Port", "safe": 2, "max": 3, "closure": "its cork", "sources": [["IVDP", "1 to 2 days"], ["Decanter", "drink within a few days"]]}, {"id": "lbv", "label": "Late Bottled Vintage (LBV) Port", "short": "LBV Port", "safe": 5, "max": 5, "closure": "its cork", "sources": [["IVDP", "4 to 5 days"]]}, {"id": "ruby", "label": "Ruby and Reserve Port", "short": "Ruby Port", "safe": 10, "max": 28, "closure": "its cork", "sources": [["IVDP", "8 to 10 days"], ["Decanter", "ruby and reserve, a few weeks"], ["Wine Folly", "fortified wines, 28 days (fridge advised)"], ["Laithwaites", "4 to 6 weeks"]]}, {"id": "tawny", "label": "Tawny and Reserve Tawny Port", "short": "Tawny Port", "safe": 28, "max": 42, "closure": "its cork", "sources": [["IVDP", "3 to 4 weeks"], ["Decanter", "up to six weeks in the fridge"], ["Laithwaites", "up to 3 months"]]}, {"id": "agedtawny", "label": "10 or 20 Year Old Tawny Port", "short": "Aged tawny", "safe": 30, "max": 120, "closure": "its cork", "sources": [["IVDP", "1 to 4 months; younger ages should be drunk sooner"]]}]}, {"name": "Sherry and boxes", "styles": [{"id": "fino", "label": "Fino and Manzanilla sherry", "short": "Fino sherry", "safe": 7, "max": 7, "closure": "its cork, always chilled", "sources": [["Sherry Council", "up to one week, tightly corked in the fridge"]]}, {"id": "sherry", "label": "Amontillado, Oloroso and Cream sherry", "short": "Other sherry", "safe": 60, "max": 60, "closure": "its cork", "sources": [["Sherry Council", "up to 2 months, tightly corked in the fridge"], ["Laithwaites", "sherry, from 28 days"]]}, {"id": "box", "label": "Bag-in-box (red or white)", "short": "Bag-in-box", "safe": 21, "max": 28, "closure": "its tap", "sources": [["Wine Folly", "2 to 3 weeks in the fridge"], ["Decanter", "three weeks, or four at absolute maximum (James Button); some producers say six"]]}]}], "sourceList": {"Wine Folly": "Wine Folly, 'How Long Does an Open Bottle of Wine Last?', Madeline Puckette, 2015, updated 9 April 2025", "Decanter": "Decanter, 'How long does wine last after opening?', Chris Mercer, 2024, updated 12 December 2025; 'How long does bag-in-box wine last?', Ellie Douglas, 2017, updated March 2020", "WSET": "WSET, 'The best ways to preserve wine after opening', March 2023", "IVDP": "Instituto dos Vinhos do Douro e do Porto (IVDP), 'Port Wines: choose and enjoy', retrieved 21 December 2026", "Sherry Council": "Consejo Regulador Jerez-Xérès-Sherry, 'Conservation and serving', retrieved 21 December 2026", "Laithwaites": "Laithwaites, 'How long does wine last after opening?', Chris Larkin, updated 27 January 2026", "Vinography": "Vinography, 'How long does a bottle of wine last after it is opened?', Alder Yarrow, 25 December 2020"}};
+const START = new Date(Date.UTC(2026,11,20));
+const BLUE = new Date(Date.UTC(2027,0,18));
+const WINDOW = 31;
+const NS = 'http://www.w3.org/2000/svg';
+const C = {burg:'#5C1A2E', cream:'#F5ECD7', creamD:'#EAD9BE', gold:'#B8973A', rose:'#C27A8A', char:'#2C2C2C', mid:'#7A5A64', light:'#B09090'};
+const FILL = {sparkling:'#E9D9A8',lightwhite:'#F3E7B5',fullwhite:'#E3C77E',red:'#5C1A2E',sweet:'#D9A441',vintage:'#3A1020',lbv:'#3A1020',ruby:'#6E1A30',tawny:'#9A5A2E',agedtawny:'#8A4A22',fino:'#EFE2A8',sherry:'#A0622E'};
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const WD = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const addDays = (d,n) => new Date(d.getTime()+n*86400000);
+const fmt = d => d.getUTCDate()+' '+MON[d.getUTCMonth()];
+const fmtL = d => WD[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()];
+const unit = n => n>=56 ? (n%30===0||n>=90 ? Math.round(n/30)+' months' : Math.round(n/7)+' weeks') : (n===30 ? '1 month' : (n>=14 && n%7===0 ? (n/7)+' weeks' : n+(n===1?' day':' days')));
+const lab = s => s.safe===s.max ? 'up to '+unit(s.safe) : unit(s.safe)+', at most '+unit(s.max);
+const QUICK = [['Christmas Eve',4],['Christmas Day',5],['Boxing Day',6],['New Year’s Eve',11],['New Year’s Day',12]];
+let openIdx = 11, selected = 'red';
+const styles = []; D.groups.forEach(g => g.styles.forEach(s => styles.push(s)));
+function el(tag, attrs, text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!=null) e.textContent=text; return e; }
+function iconPath(id, cx, cy){
+  if(id==='box'){ const g=el('g',{}); g.appendChild(el('rect',{x:cx-11,y:cy-10,width:22,height:20,fill:C.creamD,stroke:C.burg,'stroke-width':1.1})); g.appendChild(el('path',{d:`M${cx-5} ${cy-10} v-4 h10 v4`,fill:'none',stroke:C.burg,'stroke-width':1.1})); g.appendChild(el('rect',{x:cx+3,y:cy+2,width:4,height:4,fill:C.burg})); return g; }
+  const port=['vintage','lbv','ruby','tawny','agedtawny'].includes(id);
+  const d = port ? `M${cx-2.5} ${cy-15} h5 v5 q6 2 6 8 v19 h-17 v-19 q0 -6 6 -8 z` : (id==='sweet' ? `M${cx-2} ${cy-16} h4 v9 q4 2 4 7 v18 h-12 v-18 q0 -5 4 -7 z` : `M${cx-2.5} ${cy-17} h5 v9 q5 3 5 9 v17 h-15 v-17 q0 -6 5 -9 z`);
+  const g=el('g',{}); g.appendChild(el('path',{d,fill:FILL[id]||C.burg,stroke:C.burg,'stroke-width':1.05}));
+  if(port||id==='sparkling') g.appendChild(el('rect',{x:cx-2.5,y:cy-18,width:5,height:4,fill:C.gold}));
+  return g;
+}
+const meas = document.createElement('canvas').getContext('2d');
+function tw(t,size,weight){ meas.font=`${weight} ${size}px Montserrat, sans-serif`; return meas.measureText(t).width; }
+function draw(){
+  const svg=document.getElementById('chart'); while(svg.firstChild) svg.removeChild(svg.firstChild);
+  const W = svg.clientWidth || 688; const narrow = W<520;
+  const X0 = narrow ? 118 : 200, X1 = W-12;
+  const open = addDays(START, openIdx);
+  const x = d => X0+(X1-X0)*d/WINDOW;
+  const bd = Math.round((BLUE-open)/86400000);
+  const rowh = narrow ? 34 : 36; let y = 34;
+  const rows = [];
+  // headers
+  svg.appendChild(el('text',{x:x(0),y:12,'text-anchor':'start','font-size':9,'font-weight':600,fill:C.mid},'Opened'));
+  svg.appendChild(el('text',{x:x(0),y:24,'text-anchor':'start','font-size':9,fill:C.mid},fmt(open)));
+  D.groups.forEach(g => {
+    svg.appendChild(el('text',{x:0,y:y+12,'font-size':8,'font-weight':700,'letter-spacing':1.1,fill:C.gold},g.name.toUpperCase()));
+    svg.appendChild(el('line',{x1:0,x2:X1,y1:y+18,y2:y+18,stroke:C.creamD}));
+    y+=24;
+    g.styles.forEach(s => {
+      const cy=y+rowh/2; const row=el('g',{class:'row'+(s.id===selected?' sel':''),tabindex:0,role:'button','aria-label':s.label});
+      row.appendChild(el('rect',{class:'hit',x:0,y:y,width:X1,height:rowh,fill:'transparent'}));
+      if(!narrow) row.appendChild(iconPath(s.id,12,cy+1));
+      const lx = narrow?0:30;
+      row.appendChild(el('text',{x:lx,y:cy+ (narrow?4:-1),'font-family':'Cormorant Garamond, serif','font-size':narrow?13:15,'font-weight':600,fill:C.burg},s.short));
+      if(!narrow) row.appendChild(el('text',{x:lx,y:cy+11,'font-size':7.8,fill:C.mid},'with '+s.closure));
+      const bh=14, by=cy-bh/2, xs=x(0);
+      const over=s.max>WINDOW, xsafe=x(Math.min(s.safe,WINDOW)), xmax=x(Math.min(s.max,WINDOW));
+      if(s.max>s.safe) row.appendChild(el('rect',{x:xs,y:by,width:(over?X1:xmax)-xs,height:bh,fill:C.rose,'fill-opacity':0.42}));
+      row.appendChild(el('rect',{x:xs,y:by,width:xsafe-xs,height:bh,fill:C.burg}));
+      row.appendChild(el('rect',{x:xs-1.5,y:by-3,width:3,height:bh+6,fill:C.char}));
+      const maxd=addDays(open,s.max); const text=lab(s); const full=text+' · to '+fmt(maxd);
+      const fs = narrow?8.5:9.2;
+      let t;
+      if(!over && xmax+6+tw(full,fs,600)<=X1){ t=el('text',{x:xmax+6,y:cy+3.2,'font-size':fs,'font-weight':600,fill:C.burg},full); }
+      else if((Math.min(xsafe,X1)-xs)-14>=tw(full,fs,600)){ t=el('text',{x:xs+8,y:cy+3.2,'font-size':fs,'font-weight':600,fill:C.cream},full); }
+      else if(xsafe+6+tw(full,fs,600)<=X1){ t=el('text',{x:xsafe+6,y:cy+3.2,'font-size':fs,'font-weight':600,fill:C.burg},full); }
+      else { t=el('text',{x:X1,y:by-3,'text-anchor':'end','font-size':fs,'font-weight':600,fill:C.burg},full); }
+      row.appendChild(t);
+      row.addEventListener('click',()=>{selected=s.id; render();});
+      row.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); selected=s.id; render(); }});
+      rows.push(row);
+      y+=rowh;
+    });
+    y+=4;
+  });
+  const ybot=y;
+  if(bd>=0 && bd<=WINDOW){
+    svg.appendChild(el('line',{x1:x(bd),x2:x(bd),y1:4,y2:ybot,stroke:C.burg,'stroke-width':1.2,'stroke-dasharray':'4 3'}));
+    if(bd>=6){ svg.appendChild(el('text',{x:x(bd)+4,y:12,'font-size':9,'font-weight':700,fill:C.burg},'Blue Monday'));
+    svg.appendChild(el('text',{x:x(bd)+4,y:24,'font-size':9,fill:C.burg},'18 Jan')); }
+  }
+  rows.forEach(r=>svg.appendChild(r));
+  const ay=ybot+6;
+  svg.appendChild(el('line',{x1:X0,x2:X1,y1:ay,y2:ay,stroke:C.creamD,'stroke-width':1.5}));
+  for(let d=0; d<=WINDOW; d++) svg.appendChild(el('line',{x1:x(d),x2:x(d),y1:ay,y2:ay+(d%7===0?6:3),stroke:C.light}));
+  [0,7,14,21,28].forEach(d=>svg.appendChild(el('text',{x:x(d),y:ay+18,'text-anchor':'middle','font-size':8.5,fill:C.mid},fmt(addDays(open,d)))));
+  svg.setAttribute('height', ay+26);
+}
+function detail(){
+  const s=styles.find(t=>t.id===selected); const open=addDays(START,openIdx);
+  const safeD=addDays(open,s.safe), maxD=addDays(open,s.max);
+  const blue = maxD>=BLUE ? (safeD>=BLUE ? 'Still good on Blue Monday.' : 'Reaches Blue Monday only at the longest figure.') : 'Gone before Blue Monday.';
+  let html=`<h3>${s.label}</h3><div class="verdict">Opened <b>${fmtL(open)}</b> and resealed with ${s.closure}: `;
+  html += s.safe===s.max ? `good until about <b>${fmtL(maxD)}</b>. ` : `best by <b>${fmtL(safeD)}</b>, and at the very most until <b>${fmtL(maxD)}</b>. `;
+  html += (+open===+BLUE ? 'Opened on Blue Monday itself.' : blue)+'</div><div class="srcs">';
+  const NAME={'IVDP':'Port and Douro Wines Institute','Sherry Council':'Sherry Regulatory Council'};
+  s.sources.forEach(([src,txt])=>{ html+=`<div><span>${NAME[src]||src}:</span> ${txt}</div>`; });
+  html+='</div>';
+  document.getElementById('detail').innerHTML=html;
+}
+function render(){
+  const open=addDays(START,openIdx);
+  document.getElementById('openedLabel').textContent=fmtL(open);
+  document.querySelectorAll('#quick button').forEach(b=>b.classList.toggle('active', +b.dataset.i===openIdx));
+  draw(); detail();
+}
+const q=document.getElementById('quick');
+QUICK.forEach(([n,i])=>{ const b=document.createElement('button'); b.textContent=n; b.dataset.i=i; b.onclick=()=>{openIdx=i; document.getElementById('day').value=i; render();}; q.appendChild(b); });
+document.getElementById('day').addEventListener('input',e=>{openIdx=+e.target.value; render();});
+window.addEventListener('resize',draw);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+render();
+</script>
+<!-- ── Auto-height reporter ──────────────────────────────────────────
+     Tells the parent page how tall this visual actually is, so the
+     embedding iframe can size itself exactly to the content. -->
+<script>
+(function () {
+  if (window.parent === window) return;
+  var last = 0;
+
+  function measure() {
+    return Math.ceil(Math.max(
+      document.body.scrollHeight,
+      document.documentElement.scrollHeight,
+      document.body.offsetHeight,
+      document.documentElement.offsetHeight
+    ));
+  }
+
+  function report(force) {
+    var h = measure();
+    if (!h) return;
+    if (!force && Math.abs(h - last) <= 2) return;
+    last = h;
+    window.parent.postMessage({ type: 'c2t-visual-height', height: h }, '*');
+  }
+
+  window.addEventListener('message', function (e) {
+    if (e.data && e.data.type === 'c2t-request-height') report(true);
+  });
+
+  window.addEventListener('load', function () { report(true); });
+  window.addEventListener('pageshow', function () { report(true); });
+  window.addEventListener('resize', function () { report(false); });
+  document.addEventListener('DOMContentLoaded', function () { report(true); });
+  if (window.ResizeObserver) new ResizeObserver(function () { report(false); }).observe(document.body);
+  [100, 400, 900, 1600, 2600].forEach(function (t) { setTimeout(function () { report(true); }, t); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { report(true); });
+})();
+</script>
+
+</body>
+</html>
