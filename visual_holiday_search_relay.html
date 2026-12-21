@@ -61,9 +61,9 @@
     <div class="subtitle">Worldwide search interest in the weeks around Christmas. Each term is scaled to its own busiest week.</div>
   </div>
   <div class="stats-strip">
-    <div class="strip-stat"><span class="strip-num">3 weeks before</span><span class="strip-label">wine stopper searches top out</span></div>
-    <div class="strip-stat"><span class="strip-num">The week before</span><span class="strip-label">mulled wine peaks</span></div>
-    <div class="strip-stat"><span class="strip-num">Christmas week</span><span class="strip-label">Champagne peaks</span></div>
+    <div class="strip-stat"><span class="strip-num">3 weeks before</span><span class="strip-label">“wine stopper” searches top out</span></div>
+    <div class="strip-stat"><span class="strip-num">The week before</span><span class="strip-label">“mulled wine” peaks</span></div>
+    <div class="strip-stat"><span class="strip-num">Christmas week</span><span class="strip-label">“champagne” peaks</span></div>
     <div class="strip-stat"><span class="strip-num">New Year week</span><span class="strip-label">“leftover wine” peaks, and “how long does wine last” holds its high</span></div>
   </div>
   <div class="main">
@@ -79,9 +79,9 @@
 <script>
 const DATA = {"average": {"label": "Four-season average", "weeks": null, "values": {"wine stopper": [85, 100, 99, 97, 90, 71, 48, 49], "mulled wine": [50, 64, 73, 100, 92, 25, 11, 8], "champagne": [57, 58, 64, 81, 100, 91, 47, 44], "how long does wine last after opening": [75, 67, 64, 74, 100, 100, 68, 76], "leftover wine": [59, 43, 53, 52, 96, 100, 54, 52]}}, "2022": {"label": "2022/23 season", "weeks": ["2022-11-27", "2022-12-04", "2022-12-11", "2022-12-18", "2022-12-25", "2023-01-01", "2023-01-08", "2023-01-15"], "values": {"wine stopper": [83, 100, 94, 89, 91, 60, 46, 46], "mulled wine": [38, 54, 66, 100, 47, 11, 8, 5], "champagne": [42, 48, 58, 81, 100, 61, 42, 40], "how long does wine last after opening": [64, 80, 71, 80, 98, 80, 100, 78], "leftover wine": [67, 57, 30, 61, 100, 81, 52, 35]}}, "2023": {"label": "2023/24 season", "weeks": ["2023-11-26", "2023-12-03", "2023-12-10", "2023-12-17", "2023-12-24", "2023-12-31", "2024-01-07", "2024-01-14"], "values": {"wine stopper": [73, 95, 100, 89, 70, 57, 43, 43], "mulled wine": [55, 64, 68, 100, 77, 21, 10, 10], "champagne": [54, 58, 63, 84, 100, 91, 46, 43], "how long does wine last after opening": [74, 67, 82, 79, 100, 95, 61, 96], "leftover wine": [75, 41, 43, 53, 100, 84, 57, 69]}}, "2024": {"label": "2024/25 season", "weeks": ["2024-11-24", "2024-12-01", "2024-12-08", "2024-12-15", "2024-12-22", "2024-12-29", "2025-01-05", "2025-01-12"], "values": {"wine stopper": [84, 92, 97, 100, 92, 74, 50, 45], "mulled wine": [44, 51, 62, 80, 100, 28, 11, 6], "champagne": [55, 54, 62, 78, 96, 100, 47, 45], "how long does wine last after opening": [67, 56, 44, 70, 100, 97, 54, 62], "leftover wine": [47, 42, 66, 39, 97, 100, 64, 54]}}, "2025": {"label": "2025/26 season", "weeks": ["2025-11-23", "2025-11-30", "2025-12-07", "2025-12-14", "2025-12-21", "2025-12-28", "2026-01-04", "2026-01-11"], "values": {"wine stopper": [87, 100, 92, 97, 92, 82, 46, 56], "mulled wine": [40, 55, 58, 69, 100, 31, 11, 7], "champagne": [66, 61, 61, 70, 89, 100, 45, 43], "how long does wine last after opening": [76, 59, 57, 59, 83, 100, 54, 64], "leftover wine": [44, 29, 53, 44, 74, 100, 37, 43]}}};
 const TERMS = [
-  ['wine stopper','Wine stopper'],
-  ['mulled wine','Mulled wine'],
-  ['champagne','Champagne'],
+  ['wine stopper','“Wine stopper”'],
+  ['mulled wine','“Mulled wine”'],
+  ['champagne','“Champagne”'],
   ['how long does wine last after opening','“How long does wine last after opening”'],
   ['leftover wine','“Leftover wine”']
 ];
@@ -115,8 +115,8 @@ function render(key){
       g.appendChild(c); });
   });
   document.getElementById('caption').textContent = key==='average'
-    ? 'Average of the 2022/23 to 2025/26 seasons, lined up on the week that contains Christmas Day. Weeks start on Sunday. Shades run from each row’s quietest to its busiest week, so compare weeks within a single row.'
-    : set.label+', scaled to each term\'s busiest week in these eight weeks. Weeks start on Sunday; dates show the first day of each week. Shades run from each row’s quietest to its busiest week, so compare weeks within a single row.';
+    ? 'Weeks start on Sunday.'
+    : 'Weeks start on Sunday; dates show the first day of each week.';
 }
 const ctl=document.getElementById('controls');
 ORDER.forEach(k=>{ const b=document.createElement('button'); b.dataset.k=k; b.textContent=DATA[k].label; b.onclick=()=>render(k); ctl.appendChild(b); });
