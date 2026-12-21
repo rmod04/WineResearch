@@ -52,7 +52,7 @@
 <div class="container">
   <div class="header">
     <div class="title">How long an opened bottle keeps</div>
-    <div class="subtitle">Pick the day you opened it. Every bottle resealed and kept in the fridge; tap a row to see what each source says.</div>
+    <div class="subtitle">Pick the day you opened it, then point at a wine to see its last day. Every bottle resealed and kept in the fridge; tap a row to see what each source says.</div>
   </div>
   <div class="picker">
     <div class="picker-row">
@@ -68,7 +68,7 @@
     <div class="legend">
       <span><i class="sw" style="background:#5C1A2E"></i>the cautious figure most sources share</span>
       <span><i class="sw" style="background:rgba(194,122,138,0.42)"></i>the longest figure a named source gives</span>
-      <span><i class="sw" style="border-left:1.5px dashed #5C1A2E;width:2px;height:12px"></i>Blue Monday, 18 January</span>
+      <span><i class="sw" style="border-left:1.5px dashed #5C1A2E;width:2px;height:12px"></i>the last day for the wine you point at</span><span><i class="sw" style="border-left:1.5px solid #B8973A;width:2px;height:12px"></i>the day it was opened</span>
     </div>
     <div class="detail" id="detail"></div>
     <div class="caption">Sources disagree, most of all on whites and Port. The longest figures for still and sweet wines rest on one wine writer’s experience (Vinography) and a merchant’s guide (Laithwaites), so treat them as the outer edge. A bottle also keeps longer when it is fuller and well sealed.</div>
@@ -76,10 +76,12 @@
   </div>
 </div>
 <script>
-const D = {"groups": [{"name": "Still and sparkling", "styles": [{"id": "sparkling", "label": "Sparkling", "short": "Sparkling", "safe": 3, "max": 5, "closure": "a sparkling-wine stopper", "sources": [["Wine Folly", "1 to 3 days in the fridge with a sparkling wine stopper"], ["Laithwaites", "one or two days in the fridge"], ["WSET", "a Champagne stopper can keep the bubbles going for up to five days"], ["Vinography", "a week or more with a proper stopper (writer's own experience)"]]}, {"id": "lightwhite", "label": "Light white and rosé", "short": "Light white, rosé", "safe": 3, "max": 7, "closure": "its cork or screwcap", "sources": [["Decanter", "two to three days in the fridge"], ["Laithwaites", "whites up to 3 days in the fridge; rosé about 3"], ["WSET", "re-corked in the fridge, up to five days"], ["Wine Folly", "5 to 7 days in the fridge with a cork"]]}, {"id": "fullwhite", "label": "Full-bodied white", "short": "Full-bodied white", "safe": 5, "max": 7, "closure": "its cork or screwcap", "sources": [["Wine Folly", "3 to 5 days in the fridge with a cork"], ["Laithwaites", "around 3 to 5 days"], ["WSET", "re-corked in the fridge, up to five days"], ["Vinography", "most whites, up to a week or more in the fridge"]]}, {"id": "red", "label": "Red", "short": "Red", "safe": 5, "max": 7, "closure": "its cork or screwcap", "sources": [["Wine Folly", "3 to 5 days, cool and dark, with a cork"], ["Decanter", "three to five days (from a 2017 Laithwaites study)"], ["WSET", "re-corked in the fridge, up to five days"], ["Laithwaites", "light reds such as Pinot Noir, three days at most"], ["Vinography", "reds with higher acidity, 4 to 7 days"]]}, {"id": "sweet", "label": "Sweet white (dessert wine)", "short": "Sweet white", "safe": 7, "max": 28, "closure": "its cork", "sources": [["Wine Folly", "sweet whites 5 to 7 days in the fridge"], ["Decanter", "sweet wines last well in the fridge, more than a week"], ["Laithwaites", "dessert wines typically up to 28 days"]]}]}, {"name": "Port", "styles": [{"id": "vintage", "label": "Vintage Port", "short": "Vintage Port", "safe": 2, "max": 3, "closure": "its cork", "sources": [["IVDP", "1 to 2 days"], ["Decanter", "drink within a few days"]]}, {"id": "lbv", "label": "Late Bottled Vintage (LBV) Port", "short": "LBV Port", "safe": 5, "max": 5, "closure": "its cork", "sources": [["IVDP", "4 to 5 days"]]}, {"id": "ruby", "label": "Ruby and Reserve Port", "short": "Ruby Port", "safe": 10, "max": 28, "closure": "its cork", "sources": [["IVDP", "8 to 10 days"], ["Decanter", "ruby and reserve, a few weeks"], ["Wine Folly", "fortified wines, 28 days (fridge advised)"], ["Laithwaites", "4 to 6 weeks"]]}, {"id": "tawny", "label": "Tawny and Reserve Tawny Port", "short": "Tawny Port", "safe": 28, "max": 42, "closure": "its cork", "sources": [["IVDP", "3 to 4 weeks"], ["Decanter", "up to six weeks in the fridge"], ["Laithwaites", "up to 3 months"]]}, {"id": "agedtawny", "label": "10 or 20 Year Old Tawny Port", "short": "Aged tawny", "safe": 30, "max": 120, "closure": "its cork", "sources": [["IVDP", "1 to 4 months; younger ages should be drunk sooner"]]}]}, {"name": "Sherry and boxes", "styles": [{"id": "fino", "label": "Fino and Manzanilla sherry", "short": "Fino sherry", "safe": 7, "max": 7, "closure": "its cork, always chilled", "sources": [["Sherry Council", "up to one week, tightly corked in the fridge"]]}, {"id": "sherry", "label": "Amontillado, Oloroso and Cream sherry", "short": "Other sherry", "safe": 60, "max": 60, "closure": "its cork", "sources": [["Sherry Council", "up to 2 months, tightly corked in the fridge"], ["Laithwaites", "sherry, from 28 days"]]}, {"id": "box", "label": "Bag-in-box (red or white)", "short": "Bag-in-box", "safe": 21, "max": 28, "closure": "its tap", "sources": [["Wine Folly", "2 to 3 weeks in the fridge"], ["Decanter", "three weeks, or four at absolute maximum (James Button); some producers say six"]]}]}], "sourceList": {"Wine Folly": "Wine Folly, 'How Long Does an Open Bottle of Wine Last?', Madeline Puckette, 2015, updated 9 April 2025", "Decanter": "Decanter, 'How long does wine last after opening?', Chris Mercer, 2024, updated 12 December 2025; 'How long does bag-in-box wine last?', Ellie Douglas, 2017, updated March 2020", "WSET": "WSET, 'The best ways to preserve wine after opening', March 2023", "IVDP": "Instituto dos Vinhos do Douro e do Porto (IVDP), 'Port Wines: choose and enjoy', retrieved 21 December 2026", "Sherry Council": "Consejo Regulador Jerez-Xérès-Sherry, 'Conservation and serving', retrieved 21 December 2026", "Laithwaites": "Laithwaites, 'How long does wine last after opening?', Chris Larkin, updated 27 January 2026", "Vinography": "Vinography, 'How long does a bottle of wine last after it is opened?', Alder Yarrow, 25 December 2020"}};
+const D = {"groups": [{"name": "Still and sparkling", "styles": [{"id": "sparkling", "label": "Sparkling", "short": "Sparkling", "safe": 3, "max": 5, "closure": "a sparkling-wine stopper", "sources": [["Wine Folly", "1 to 3 days in the fridge with a sparkling wine stopper"], ["Laithwaites", "one or two days in the fridge"], ["WSET", "a Champagne stopper can keep the bubbles going for up to five days"], ["Vinography", "a week or more with a proper stopper (writer's own experience)"]]}, {"id": "lightwhite", "label": "Light white and rosé", "short": "Light white, rosé", "safe": 3, "max": 7, "closure": "its cork or screwcap", "sources": [["Decanter", "two to three days in the fridge"], ["Laithwaites", "whites up to 3 days in the fridge; rosé about 3"], ["WSET", "re-corked in the fridge, up to five days"], ["Wine Folly", "5 to 7 days in the fridge with a cork"]]}, {"id": "fullwhite", "label": "Full-bodied white", "short": "Full-bodied white", "safe": 5, "max": 7, "closure": "its cork or screwcap", "sources": [["Wine Folly", "3 to 5 days in the fridge with a cork"], ["Laithwaites", "around 3 to 5 days"], ["WSET", "re-corked in the fridge, up to five days"], ["Vinography", "most whites, up to a week or more in the fridge"]]}, {"id": "red", "label": "Red", "short": "Red", "safe": 5, "max": 7, "closure": "its cork or screwcap", "sources": [["Wine Folly", "3 to 5 days, cool and dark, with a cork"], ["Decanter", "three to five days (from a 2017 Laithwaites study)"], ["WSET", "re-corked in the fridge, up to five days"], ["Laithwaites", "light reds such as Pinot Noir, three days at most"], ["Vinography", "reds with higher acidity, 4 to 7 days"]]}, {"id": "sweet", "label": "Sweet white (dessert wine)", "short": "Sweet white", "safe": 7, "max": 28, "closure": "its cork", "sources": [["Wine Folly", "sweet whites 5 to 7 days in the fridge"], ["Decanter", "sweet wines last well in the fridge, more than a week"], ["Laithwaites", "dessert wines typically up to 28 days"]]}]}, {"name": "Port and sherry", "styles": [{"id": "ruby", "label": "Ruby Port", "short": "Ruby Port", "safe": 10, "max": 28, "closure": "its cork", "sources": [["IVDP", "8 to 10 days"], ["Decanter", "ruby and reserve, a few weeks"], ["Wine Folly", "fortified wines, 28 days (fridge advised)"], ["Laithwaites", "4 to 6 weeks"]]}, {"id": "tawny", "label": "Tawny Port", "short": "Tawny Port", "safe": 28, "max": 42, "closure": "its cork", "sources": [["IVDP", "3 to 4 weeks"], ["Decanter", "up to six weeks in the fridge"], ["Laithwaites", "up to 3 months"]]}, {"id": "fino", "label": "Fino and Manzanilla sherry", "short": "Fino sherry", "safe": 7, "max": 7, "closure": "its cork, always chilled", "sources": [["Sherry Council", "up to one week, tightly corked in the fridge"]]}, {"id": "sherry", "label": "Other sherry (Amontillado, Oloroso, Cream)", "short": "Other sherry", "safe": 60, "max": 60, "closure": "its cork", "sources": [["Sherry Council", "up to 2 months, tightly corked in the fridge"], ["Laithwaites", "sherry, from 28 days"]]}]}, {"name": "Boxed wine", "styles": [{"id": "box", "label": "Bag-in-box (red or white)", "short": "Bag-in-box", "safe": 21, "max": 28, "closure": "its tap", "sources": [["Wine Folly", "2 to 3 weeks in the fridge"], ["Decanter", "three weeks, or four at absolute maximum (James Button); some producers say six"]]}]}], "sourceList": {"Wine Folly": "Wine Folly, 'How Long Does an Open Bottle of Wine Last?', Madeline Puckette, 2015, updated 9 April 2025", "Decanter": "Decanter, 'How long does wine last after opening?', Chris Mercer, 2024, updated 12 December 2025; 'How long does bag-in-box wine last?', Ellie Douglas, 2017, updated March 2020", "WSET": "WSET, 'The best ways to preserve wine after opening', March 2023", "IVDP": "Instituto dos Vinhos do Douro e do Porto (IVDP), 'Port Wines: choose and enjoy', retrieved 21 December 2026", "Sherry Council": "Consejo Regulador Jerez-Xérès-Sherry, 'Conservation and serving', retrieved 21 December 2026", "Laithwaites": "Laithwaites, 'How long does wine last after opening?', Chris Larkin, updated 27 January 2026", "Vinography": "Vinography, 'How long does a bottle of wine last after it is opened?', Alder Yarrow, 25 December 2020"}};
 const START = new Date(Date.UTC(2026,11,20));
 const BLUE = new Date(Date.UTC(2027,0,18));
-const WINDOW = 31;
+const END = new Date(Date.UTC(2027,0,31));
+const SPAN = Math.round((END-START)/86400000);
+const TICKS = [[2026,11,20],[2026,11,25],[2026,11,31],[2027,0,7],[2027,0,14],[2027,0,21],[2027,0,28]].map(a=>new Date(Date.UTC(a[0],a[1],a[2])));
 const NS = 'http://www.w3.org/2000/svg';
 const C = {burg:'#5C1A2E', cream:'#F5ECD7', creamD:'#EAD9BE', gold:'#B8973A', rose:'#C27A8A', char:'#2C2C2C', mid:'#7A5A64', light:'#B09090'};
 const FILL = {sparkling:'#E9D9A8',lightwhite:'#F3E7B5',fullwhite:'#E3C77E',red:'#5C1A2E',sweet:'#D9A441',vintage:'#3A1020',lbv:'#3A1020',ruby:'#6E1A30',tawny:'#9A5A2E',agedtawny:'#8A4A22',fino:'#EFE2A8',sherry:'#A0622E'};
@@ -107,58 +109,85 @@ function tw(t,size,weight){ meas.font=`${weight} ${size}px Montserrat, sans-seri
 function draw(){
   const svg=document.getElementById('chart'); while(svg.firstChild) svg.removeChild(svg.firstChild);
   const W = svg.clientWidth || 688; const narrow = W<520;
-  const X0 = narrow ? 118 : 200, X1 = W-12;
+  const X0 = narrow ? 104 : 190, X1 = W-14;
   const open = addDays(START, openIdx);
-  const x = d => X0+(X1-X0)*d/WINDOW;
-  const bd = Math.round((BLUE-open)/86400000);
-  const rowh = narrow ? 34 : 36; let y = 34;
-  const rows = [];
-  // headers
-  svg.appendChild(el('text',{x:x(0),y:12,'text-anchor':'start','font-size':9,'font-weight':600,fill:C.mid},'Opened'));
-  svg.appendChild(el('text',{x:x(0),y:24,'text-anchor':'start','font-size':9,fill:C.mid},fmt(open)));
+  const x = d => X0+(X1-X0)*Math.round((d-START)/86400000)/SPAN;
+  const xs = x(open);
+  const rowh = narrow ? 34 : 36;
+  const AX = 34; let y = AX+10;
+  axis(svg, AX, true, x, X0, X1);
+  // Blue Monday: small marker on the top axis only
+  const bxm=x(BLUE);
+  svg.appendChild(el('text',{x:bxm,y:AX-22,'text-anchor':'middle','font-size':7.8,'font-weight':700,fill:C.gold},'Blue Monday'));
+  svg.appendChild(el('path',{d:`M${bxm-3.5} ${AX-6} h7 l-3.5 5 z`,fill:C.gold}));
+  const rows=[]; const body=el('g',{});
   D.groups.forEach(g => {
-    svg.appendChild(el('text',{x:0,y:y+12,'font-size':8,'font-weight':700,'letter-spacing':1.1,fill:C.gold},g.name.toUpperCase()));
-    svg.appendChild(el('line',{x1:0,x2:X1,y1:y+18,y2:y+18,stroke:C.creamD}));
+    body.appendChild(el('text',{x:0,y:y+12,'font-size':8,'font-weight':700,'letter-spacing':1.1,fill:C.gold},g.name.toUpperCase()));
+    body.appendChild(el('line',{x1:0,x2:X1,y1:y+18,y2:y+18,stroke:C.creamD}));
     y+=24;
     g.styles.forEach(s => {
       const cy=y+rowh/2; const row=el('g',{class:'row'+(s.id===selected?' sel':''),tabindex:0,role:'button','aria-label':s.label});
       row.appendChild(el('rect',{class:'hit',x:0,y:y,width:X1,height:rowh,fill:'transparent'}));
       if(!narrow) row.appendChild(iconPath(s.id,12,cy+1));
       const lx = narrow?0:30;
-      row.appendChild(el('text',{x:lx,y:cy+ (narrow?4:-1),'font-family':'Cormorant Garamond, serif','font-size':narrow?13:15,'font-weight':600,fill:C.burg},s.short));
+      row.appendChild(el('text',{x:lx,y:cy+(narrow?4:-1),'font-family':'Cormorant Garamond, serif','font-size':narrow?13:15,'font-weight':600,fill:C.burg},s.short));
       if(!narrow) row.appendChild(el('text',{x:lx,y:cy+11,'font-size':7.8,fill:C.mid},'with '+s.closure));
-      const bh=14, by=cy-bh/2, xs=x(0);
-      const over=s.max>WINDOW, xsafe=x(Math.min(s.safe,WINDOW)), xmax=x(Math.min(s.max,WINDOW));
+      const bh=14, by=cy-bh/2;
+      const safeD=addDays(open,s.safe), maxD=addDays(open,s.max);
+      const over=maxD>END, sover=safeD>END;
+      const xsafe=Math.min(x(safeD),X1), xmax=Math.min(x(maxD),X1);
       if(s.max>s.safe) row.appendChild(el('rect',{x:xs,y:by,width:(over?X1:xmax)-xs,height:bh,fill:C.rose,'fill-opacity':0.42}));
       row.appendChild(el('rect',{x:xs,y:by,width:xsafe-xs,height:bh,fill:C.burg}));
+      if(over) row.appendChild(el('path',{d:`M${X1} ${by} l8 ${bh/2} l-8 ${bh/2} z`,fill:sover?C.burg:C.rose,'fill-opacity':sover?1:0.42}));
       row.appendChild(el('rect',{x:xs-1.5,y:by-3,width:3,height:bh+6,fill:C.char}));
-      const maxd=addDays(open,s.max); const text=lab(s); const full=text+' · to '+fmt(maxd);
-      const fs = narrow?8.5:9.2;
+      const full=lab(s)+' · to '+fmt(maxD); const fs = narrow?8.2:9.2;
       let t;
       if(!over && xmax+6+tw(full,fs,600)<=X1){ t=el('text',{x:xmax+6,y:cy+3.2,'font-size':fs,'font-weight':600,fill:C.burg},full); }
-      else if((Math.min(xsafe,X1)-xs)-14>=tw(full,fs,600)){ t=el('text',{x:xs+8,y:cy+3.2,'font-size':fs,'font-weight':600,fill:C.cream},full); }
+      else if((xsafe-xs)-14>=tw(full,fs,600)){ t=el('text',{x:xs+8,y:cy+3.2,'font-size':fs,'font-weight':600,fill:C.cream},full); }
       else if(xsafe+6+tw(full,fs,600)<=X1){ t=el('text',{x:xsafe+6,y:cy+3.2,'font-size':fs,'font-weight':600,fill:C.burg},full); }
+      else if(xs-6-tw(full,fs,600)>=X0){ t=el('text',{x:xs-6,y:cy+3.2,'text-anchor':'end','font-size':fs,'font-weight':600,fill:C.burg},full); }
       else { t=el('text',{x:X1,y:by-3,'text-anchor':'end','font-size':fs,'font-weight':600,fill:C.burg},full); }
       row.appendChild(t);
+      row.addEventListener('mouseenter',()=>showLast(s.id));
+      row.addEventListener('mouseleave',()=>showLast(selected));
+      row.addEventListener('focus',()=>showLast(s.id));
       row.addEventListener('click',()=>{selected=s.id; render();});
       row.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); selected=s.id; render(); }});
-      rows.push(row);
+      rows.push(row); body.appendChild(row);
       y+=rowh;
     });
     y+=4;
   });
   const ybot=y;
-  if(bd>=0 && bd<=WINDOW){
-    svg.appendChild(el('line',{x1:x(bd),x2:x(bd),y1:4,y2:ybot,stroke:C.burg,'stroke-width':1.2,'stroke-dasharray':'4 3'}));
-    if(bd>=6){ svg.appendChild(el('text',{x:x(bd)+4,y:12,'font-size':9,'font-weight':700,fill:C.burg},'Blue Monday'));
-    svg.appendChild(el('text',{x:x(bd)+4,y:24,'font-size':9,fill:C.burg},'18 Jan')); }
-  }
-  rows.forEach(r=>svg.appendChild(r));
-  const ay=ybot+6;
+  // opening-day line
+  svg.appendChild(el('line',{x1:xs,x2:xs,y1:AX+2,y2:ybot,stroke:C.gold,'stroke-width':1.2,'stroke-opacity':0.75}));
+  // moving last-day line (filled in by showLast)
+  LAST = {line:el('line',{y1:AX+2,y2:ybot,stroke:C.burg,'stroke-width':1.4,'stroke-dasharray':'4 3'}),
+          tag:el('rect',{y:AX+2,height:15,rx:2,fill:C.burg}), text:el('text',{y:AX+12.5,'font-size':8.6,'font-weight':600,fill:C.cream,'text-anchor':'middle'}),
+          x, X0, X1, open};
+  svg.appendChild(body);
+  svg.appendChild(LAST.line); svg.appendChild(LAST.tag); svg.appendChild(LAST.text);
+  axis(svg, ybot+8, false, x, X0, X1);
+  svg.setAttribute('height', ybot+34);
+  showLast(selected);
+}
+let LAST=null;
+function showLast(id){
+  if(!LAST) return;
+  const s=styles.find(t=>t.id===id); const maxD=addDays(LAST.open,s.max);
+  const over=maxD>END; const lx = over ? LAST.X1 : LAST.x(maxD);
+  const label = s.short+' · last day '+fmt(maxD)+(over?' →':'');
+  LAST.line.setAttribute('x1',lx); LAST.line.setAttribute('x2',lx);
+  LAST.line.setAttribute('stroke-dasharray', over ? '2 4' : '4 3');
+  LAST.text.textContent=label;
+  const w=tw(label,8.6,600)+12; let cx=Math.min(Math.max(lx, LAST.X0+w/2), LAST.X1-w/2);
+  LAST.tag.setAttribute('x',cx-w/2); LAST.tag.setAttribute('width',w); LAST.text.setAttribute('x',cx);
+}
+function axis(svg, ay, top, x, X0, X1){
   svg.appendChild(el('line',{x1:X0,x2:X1,y1:ay,y2:ay,stroke:C.creamD,'stroke-width':1.5}));
-  for(let d=0; d<=WINDOW; d++) svg.appendChild(el('line',{x1:x(d),x2:x(d),y1:ay,y2:ay+(d%7===0?6:3),stroke:C.light}));
-  [0,7,14,21,28].forEach(d=>svg.appendChild(el('text',{x:x(d),y:ay+18,'text-anchor':'middle','font-size':8.5,fill:C.mid},fmt(addDays(open,d)))));
-  svg.setAttribute('height', ay+26);
+  for(let d=0; d<=SPAN; d++){ const dd=addDays(START,d); const big=TICKS.some(t=>+t===+dd); const h=(big?6:3)*(top?-1:1);
+    svg.appendChild(el('line',{x1:x(dd),x2:x(dd),y1:ay,y2:ay+h,stroke:C.light})); }
+  TICKS.forEach(t=>svg.appendChild(el('text',{x:x(t),y:top?ay-9:ay+17,'text-anchor':'middle','font-size':8.3,fill:C.mid},fmt(t))));
 }
 function detail(){
   const s=styles.find(t=>t.id===selected); const open=addDays(START,openIdx);
